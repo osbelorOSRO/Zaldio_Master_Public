@@ -1,0 +1,47 @@
+services:
+  wa_backend:
+    build:
+      context: ..
+      dockerfile: wa-backend/Dockerfile
+    container_name: wa_backend
+    restart: unless-stopped
+    networks:
+      - npm_network
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:3000:3000"
+    environment:
+      - API_BACKEND_URL=${API_INTERNAL_URL}
+      - ABACKEND_INTERNAL_URL=${ABACKEND_INTERNAL_URL}
+      - MASTER_BACKEND_URL=${MASTER_BACKEND_URL}
+      - MEDIA_BASE_URL=${MEDIA_BASE_URL}
+      - BAILEYS_INTERNAL_TOKEN=${BAILEYS_INTERNAL_TOKEN}
+      - AUTH_FOLDER=${AUTH_FOLDER:-auth}
+      - SESSIONS_ROOT_FOLDER=${SESSIONS_ROOT_FOLDER:-auth-sessions}
+      - DEFAULT_SESSION_ID=${DEFAULT_SESSION_ID:-default}
+      - DEFAULT_TENANT_ID=${DEFAULT_TENANT_ID:-}
+      # CORS: orígenes del panel autorizados (coma-separado). Vacío => sin CORS cross-origin.
+      - CORS_ALLOWED_ORIGINS=${WA_CORS_ALLOWED_ORIGINS:-}
+      # Routing multitenant: hosts permitidos para backendUrl de un tenant.
+      # Vacío => solo backends internos conocidos. '*' => sin restricción.
+      - WA_BACKEND_ROUTING_ALLOWED_HOSTS=${WA_BACKEND_ROUTING_ALLOWED_HOSTS:-}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
+      - OTEL_SERVICE_NAME=wa-backend
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318/v1/traces}
+      - REDIS_INTERNAL_URL=${REDIS_INTERNAL_URL}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    volumes:
+      - ./${AUTH_FOLDER:-auth}:/build/wa-backend/${AUTH_FOLDER:-auth}:Z
+      - ./${SESSIONS_ROOT_FOLDER:-auth-sessions}:/build/wa-backend/${SESSIONS_ROOT_FOLDER:-auth-sessions}:Z
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/health >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+
+networks:
+  npm_network:
+    external: true

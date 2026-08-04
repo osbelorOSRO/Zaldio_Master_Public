@@ -1,0 +1,1262 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model meta_app_config {
+  id                     Int       @id @default(1)
+  app_id                 String?
+  app_secret             String?
+  display_name           String?
+  namespace              String?
+  app_domains            String?
+  contact_email          String?
+  privacy_policy_url     String?
+  terms_of_service_url   String?
+  meta_verify_token      String?
+  meta_page_access_token String?
+  meta_ig_verify_token   String?
+  meta_ig_access_token   String?
+  admin_access_token     String?
+  fanpage_id             String?
+  updated_at             DateTime? @default(now()) @updatedAt @db.Timestamp(6)
+}
+
+model galeria_imagenes_ofertas {
+  id         Int       @id @default(autoincrement())
+  nombre     String
+  url        String
+  bucket     String    @default("ofertas")
+  mime_type  String?
+  size_bytes Int?
+  deleted_at DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+}
+
+model posteos_programados {
+  id            Int       @id @default(autoincrement())
+  fecha         DateTime  @db.Date
+  caption       String?
+  url_imagen    String?
+  imagen_id     Int?
+  estado        String    @default("pendiente")
+  red_social    String    @default("FANPAGE")
+  id_red_social String?
+  id_post       String?
+  raw           Json?
+  deleted_at    DateTime? @db.Timestamptz(6)
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([fecha], map: "idx_posteos_programados_fecha")
+  @@index([estado, fecha], map: "idx_posteos_programados_estado_fecha")
+}
+
+// Deprecado a favor de fca_session (soporte multi-sesión). Se mantiene sin borrar
+// para permitir rollback rápido; nada nuevo escribe en esta tabla.
+model fca_app_config {
+  id             Int       @id @default(1)
+  enabled        String?
+  display_name   String?
+  fb_backend_url String?
+  fb_user_id     String?
+  fb_user_name   String?
+  internal_token String?
+  app_state      String?   @db.Text
+  created_at     DateTime? @default(now()) @db.Timestamp(6)
+  updated_at     DateTime? @updatedAt @db.Timestamp(6)
+}
+
+model fca_session {
+  id           String    @id @default(uuid())
+  session_key  String    @unique @db.VarChar(64)
+  display_name String?
+  enabled      Boolean   @default(true)
+  fb_user_id   String?
+  fb_user_name String?
+  app_state    String?   @db.Text
+  updated_at   DateTime? @default(now()) @updatedAt @db.Timestamp(6)
+}
+
+model permiso {
+  id             Int           @id @default(autoincrement())
+  nombre         String
+  creado_en      DateTime?     @default(now()) @db.Timestamp(6)
+  actualizado_en DateTime?     @updatedAt @db.Timestamp(6)
+  rol_permiso    rol_permiso[]
+}
+
+model rol {
+  id                                        Int           @id @default(autoincrement())
+  nombre                                    String
+  creado_en                                 DateTime?     @default(now()) @db.Timestamp(6)
+  creado_por_id                             Int?
+  actualizado_en                            DateTime?     @db.Timestamp(6)
+  actualizado_por_id                        Int?
+  usuarios_rol_actualizado_por_idTousuarios usuarios?     @relation("rol_actualizado_por_idTousuarios", fields: [actualizado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_rol_actualizado_por")
+  usuarios_rol_creado_por_idTousuarios      usuarios?     @relation("rol_creado_por_idTousuarios", fields: [creado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_rol_creado_por")
+  rol_permiso                               rol_permiso[]
+  usuarios_usuarios_rol_idTorol             usuarios[]    @relation("usuarios_rol_idTorol")
+}
+
+model rol_permiso {
+  rol_id     Int
+  permiso_id Int
+  creado_en  DateTime? @default(now()) @db.Timestamp(6)
+  permiso    permiso   @relation(fields: [permiso_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  rol        rol       @relation(fields: [rol_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([rol_id, permiso_id])
+}
+
+model sesion {
+  id                Int       @id @default(autoincrement())
+  usuarioId         Int
+  ip                String
+  userAgent         String
+  horaLogin         DateTime
+  ultimaInteraccion DateTime
+  activo            Boolean
+  jti               String?   @unique @db.VarChar(36)
+  jwt_expires_at    DateTime? @db.Timestamp(6)
+  creado_en         DateTime? @default(now()) @db.Timestamp(6)
+  actualizado_en    DateTime? @updatedAt @db.Timestamp(6)
+  usuarios          usuarios  @relation(fields: [usuarioId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+}
+
+model audit_log {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  occurred_at   DateTime @default(now()) @db.Timestamptz(6)
+  actor_user_id Int?
+  action        String   @db.VarChar(120)
+  entity_type   String   @db.VarChar(60)
+  entity_id     String?  @db.VarChar(120)
+  metadata      Json     @default("{}")
+
+  @@index([occurred_at(sort: Desc)], map: "audit_log_occurred_at_idx")
+  @@index([entity_type, entity_id], map: "audit_log_entity_idx")
+  @@index([actor_user_id, occurred_at(sort: Desc)], map: "audit_log_actor_idx")
+}
+
+model usuarios {
+  id                                                                Int                       @id @default(autoincrement())
+  username                                                          String                    @unique
+  password                                                          String
+  token_2fa                                                         String
+  rol_id                                                            Int?
+  nombre                                                            String?
+  apellido                                                          String?
+  run                                                               String?
+  telefono                                                          String?
+  email                                                             String?
+  creado_en                                                         DateTime?                 @default(now()) @db.Timestamp(6)
+  creado_por_id                                                     Int?
+  actualizado_en                                                    DateTime?                 @db.Timestamp(6)
+  actualizado_por_id                                                Int?
+  invitation_token                                                  String?
+  invitation_expires_at                                             DateTime?                 @db.Timestamp(6)
+  invitation_attempts                                               Int                       @default(0)
+  reset_token                                                       String?
+  reset_token_expires                                               DateTime?                 @db.Timestamp(6)
+  mfa_bypass_token                                                  String?
+  mfa_new_secret                                                    String?
+  mfa_reset_expires                                                 DateTime?                 @db.Timestamp(6)
+  login_attempts                                                    Int                       @default(0)
+  bloqueado                                                         Boolean                   @default(false)
+  bloqueado_en                                                      DateTime?                 @db.Timestamp(6)
+  cancelado                                                         Boolean                   @default(false)
+  protegido                                                         Boolean                   @default(false)
+  photo_url                                                         String?                   @db.VarChar(500)
+  employee_profile_employee_profile_user_idTousuarios               employee_profile?         @relation("employee_profile_user_idTousuarios")
+  employee_profile_employee_profile_supervisor_user_idTousuarios    employee_profile[]        @relation("employee_profile_supervisor_user_idTousuarios")
+  payroll_employee_result_payroll_employee_result_user_idTousuarios payroll_employee_result[] @relation("payroll_employee_result_user_idTousuarios")
+  vacation_period_vacation_period_user_idTousuarios                 vacation_period[]         @relation("vacation_period_user_idTousuarios")
+  sale_record_sale_record_seller_user_idTousuarios                  sale_record[]             @relation("sale_record_seller_user_idTousuarios")
+  rol_rol_actualizado_por_idTousuarios                              rol[]                     @relation("rol_actualizado_por_idTousuarios")
+  rol_rol_creado_por_idTousuarios                                   rol[]                     @relation("rol_creado_por_idTousuarios")
+  sesion                                                            sesion[]
+  usuarios_usuarios_actualizado_por_idTousuarios                    usuarios?                 @relation("usuarios_actualizado_por_idTousuarios", fields: [actualizado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_usuario_actualizado_por")
+  other_usuarios_usuarios_actualizado_por_idTousuarios              usuarios[]                @relation("usuarios_actualizado_por_idTousuarios")
+  usuarios_usuarios_creado_por_idTousuarios                         usuarios?                 @relation("usuarios_creado_por_idTousuarios", fields: [creado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_usuario_creado_por")
+  other_usuarios_usuarios_creado_por_idTousuarios                   usuarios[]                @relation("usuarios_creado_por_idTousuarios")
+  rol_usuarios_rol_idTorol                                          rol?                      @relation("usuarios_rol_idTorol", fields: [rol_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// Perfil laboral remunerable. Se separa de usuarios porque no todo usuario
+/// del panel es colaborador liquidable.
+model employee_profile {
+  id                     Int                              @id @default(autoincrement())
+  user_id                Int                              @unique
+  user                   usuarios                         @relation("employee_profile_user_idTousuarios", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_employee_profile_user")
+  status                 employee_status                  @default(ACTIVE)
+  role_type              employee_role_type               @default(SELLER)
+  supervisor_user_id     Int?
+  supervisor             usuarios?                        @relation("employee_profile_supervisor_user_idTousuarios", fields: [supervisor_user_id], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "fk_employee_profile_supervisor_user")
+  hire_date              DateTime?                        @db.Date
+  contract_type          employment_contract_type         @default(INDEFINITE)
+  payment_modality       employment_modality              @default(PART_TIME)
+  weekly_hours           Int                              @default(20)
+  base_salary            Int                              @default(270000)
+  fixed_gratification    Int                              @default(12000)
+  health_provider        String?                          @db.VarChar(100)
+  pension_provider       String?                          @db.VarChar(100)
+  compensation_fund      String?                          @db.VarChar(100)
+  unemployment_insurance String?                          @db.VarChar(100)
+  mutual_provider        String?                          @db.VarChar(100)
+  created_at             DateTime                         @default(now()) @db.Timestamptz(6)
+  updated_at             DateTime                         @default(now()) @updatedAt @db.Timestamptz(6)
+  payroll_results        payroll_employee_result[]
+  vacation_periods       vacation_period[]
+  salary_history         employee_salary_history[]
+  previsiones_history    employee_previsiones_history[]
+  vacation_legal_periods employee_vacation_legal_period[]
+  vacation_requests      employee_vacation_request[]
+
+  @@index([status], map: "idx_employee_profile_status")
+  @@index([role_type], map: "idx_employee_profile_role_type")
+  @@index([supervisor_user_id], map: "idx_employee_profile_supervisor_user")
+}
+
+model employee_salary_history {
+  id                  Int              @id @default(autoincrement())
+  employee_profile_id Int
+  employee_profile    employee_profile @relation(fields: [employee_profile_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_salary_history_employee_profile")
+  effective_from      DateTime         @db.Date
+  base_salary         Int
+  fixed_gratification Int
+  notes               String?
+  created_at          DateTime         @default(now()) @db.Timestamptz(6)
+
+  @@index([employee_profile_id, effective_from(sort: Desc)], map: "idx_salary_history_profile_date")
+}
+
+model employee_previsiones_history {
+  id                     Int              @id @default(autoincrement())
+  employee_profile_id    Int
+  employee_profile       employee_profile @relation(fields: [employee_profile_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_previsiones_history_employee_profile")
+  effective_from         DateTime         @db.Date
+  health_provider        String?          @db.VarChar(100)
+  pension_provider       String?          @db.VarChar(100)
+  compensation_fund      String?          @db.VarChar(100)
+  unemployment_insurance String?          @db.VarChar(100)
+  mutual_provider        String?          @db.VarChar(100)
+  notes                  String?
+  created_at             DateTime         @default(now()) @db.Timestamptz(6)
+
+  @@index([employee_profile_id, effective_from(sort: Desc)], map: "idx_previsiones_history_profile_date")
+}
+
+model employee_vacation_legal_period {
+  id                  Int                         @id @default(autoincrement())
+  employee_profile_id Int
+  employee_profile    employee_profile            @relation(fields: [employee_profile_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_vacation_legal_period_employee_profile")
+  period_start        DateTime                    @db.Date
+  period_end          DateTime                    @db.Date
+  total_days          Int                         @default(15)
+  notes               String?
+  created_at          DateTime                    @default(now()) @db.Timestamptz(6)
+  requests            employee_vacation_request[]
+
+  @@index([employee_profile_id, period_start], map: "idx_vacation_legal_period_profile_start")
+}
+
+model employee_vacation_request {
+  id                  Int                            @id @default(autoincrement())
+  legal_period_id     Int
+  legal_period        employee_vacation_legal_period @relation(fields: [legal_period_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_vacation_request_legal_period")
+  employee_profile_id Int
+  employee_profile    employee_profile               @relation(fields: [employee_profile_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_vacation_request_employee_profile")
+  start_date          DateTime                       @db.Date
+  end_date            DateTime                       @db.Date
+  working_days_count  Int
+  status              vacation_period_status         @default(ACTIVE)
+  notes               String?
+  created_at          DateTime                       @default(now()) @db.Timestamptz(6)
+
+  @@index([legal_period_id], map: "idx_vacation_request_legal_period")
+  @@index([employee_profile_id, start_date], map: "idx_vacation_request_employee_dates")
+}
+
+model precios_planes {
+  codigo              String    @id
+  nombre              String?
+  precio_base         Decimal?  @db.Decimal
+  tipo                String?
+  descripcion         String?
+  lineas              Int?
+  // Reemplaza excluye_alta/excluye_portabilidad_postpago (2026-07-22,
+  // decisión del usuario): de exclusión a inclusión explícita, un flag por
+  // cada uno de los 4 trámites comerciales de SIMPLIFICA — true = esta fila
+  // aplica a ese trámite. aplica_post_a_post = portabilidad desde otra
+  // compañía postpago a Movistar postpago; aplica_pre_a_post = portabilidad
+  // desde otra compañía prepago a Movistar postpago (mismo destino, origen
+  // distinto — precheck-service ya distingue esto vía type: "postpago"|
+  // "prepago" por línea, sección 12.6.1/12.6.2). aplica_alta = línea nueva.
+  // aplica_salta = salto de prepago Movistar a plan.
+  aplica_alta         Boolean?  @default(false)
+  aplica_salta        Boolean?  @default(false)
+  aplica_post_a_post  Boolean?  @default(false)
+  aplica_pre_a_post   Boolean?  @default(false)
+  url_archivo         String?   @db.VarChar(255)
+  precio_normal       Int?
+  duracion_precio     String?   @default("6 meses")
+  gigas               Int?
+  minutos             String?
+  roaming             String?
+  tiene_redes_libres  Boolean?  @default(false)
+  // precio_unico (2026-07-31, cambio de negocio: precios sin promoción,
+  // precio_base es el precio permanente) — cuando es true, precio_normal y
+  // duracion_precio se ignoran para efectos de texto al cliente: en vez de
+  // "$precio_base/mes los primeros X, después $precio_normal/mes" se arma
+  // "$precio_base/mes para siempre" (decision.buildGenericCandidateOfferText
+  // en simplifica-service). false (default) preserva el comportamiento
+  // existente sin tocar ningún plan ya cargado.
+  precio_unico        Boolean   @default(false)
+  // activo (2026-08-02, soft-delete: catalogo real cambia -- planes se
+  // retiran sin borrar la fila, para no dejar huerfano thread_offer_events.
+  // codigo, que no tiene FK a esta tabla). false = no se ofrece en ofertas
+  // nuevas ni se lista en /offers del panel; sigue existiendo para lo
+  // historico. default true preserva el comportamiento de todo plan ya
+  // cargado.
+  activo              Boolean   @default(true)
+  creado_en           DateTime? @default(now()) @db.Timestamp(6)
+  actualizado_en      DateTime? @updatedAt @db.Timestamp(6)
+
+  lead_sales_analysis lead_sales_analysis[]
+}
+
+model respuestas_rapidas {
+  uuid           String    @id @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
+  atajo          String    @unique @db.VarChar(50)
+  texto          String
+  creado_en      DateTime? @default(now()) @db.Timestamp(6)
+  actualizado_en DateTime? @updatedAt @db.Timestamp(6)
+}
+
+model actor_history_score {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_external_id String
+  external_event_id String   @unique
+  score_delta       Decimal  @db.Decimal(10, 4)
+  signal_type       String
+  metadata          Json?
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([actor_external_id, created_at(sort: Desc)], map: "idx_actor_history_score_actor_time")
+  @@index([created_at(sort: Desc)], map: "idx_actor_history_score_created")
+}
+
+model actor_lifecycle {
+  id                String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_external_id String
+  state             actor_state
+  occurred_at       DateTime    @default(now()) @db.Timestamptz(6)
+
+  @@index([actor_external_id, occurred_at(sort: Desc)], map: "idx_actor_lifecycle_actor_time")
+  @@index([state], map: "idx_actor_lifecycle_state")
+}
+
+model actor_score {
+  actor_external_id String   @id
+  score             Decimal  @default(0) @db.Decimal(10, 4)
+  updated_at        DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([updated_at(sort: Desc)], map: "idx_actor_score_updated")
+}
+
+model event_history {
+  id                String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  external_event_id String           @unique
+  actor_external_id String
+  provider          provider_type
+  object_type       meta_object_type
+  pipeline          pipeline_type
+  event_type        String
+  payload           Json
+  occurred_at       DateTime         @db.Timestamptz(6)
+  received_at       DateTime         @default(now()) @db.Timestamptz(6)
+
+  @@index([actor_external_id, occurred_at(sort: Desc)], map: "idx_event_history_actor_time")
+  @@index([received_at(sort: Desc)], map: "idx_event_history_received")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model n8n_chat_history {
+  id                            String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  external_event_id             String             @unique @db.VarChar(255)
+  message_external_id           String?            @db.VarChar(255)
+  actor_external_id             String             @db.VarChar(255)
+  thread_external_id            String?            @db.VarChar(255)
+  in_reply_to_external_event_id String?            @db.VarChar(255)
+  correlation_id                String?            @db.VarChar(255)
+  causation_id                  String?            @db.VarChar(255)
+  provider                      String             @db.VarChar(32)
+  object_type                   String             @db.VarChar(32)
+  pipeline                      String             @default("MESSAGES") @db.VarChar(32)
+  event_type                    String             @db.VarChar(64)
+  source_system                 String             @db.VarChar(32)
+  source_channel                String             @db.VarChar(32)
+  source_event_id               String?            @db.VarChar(255)
+  direction                     String             @db.VarChar(16)
+  content_type                  String             @db.VarChar(32)
+  content_text                  String?
+  content_json                  Json?
+  status                        String             @default("received") @db.VarChar(32)
+  signal_type                   String?            @db.VarChar(64)
+  error_code                    String?            @db.VarChar(64)
+  error_message                 String?
+  workflow_id                   String?            @db.VarChar(128)
+  workflow_execution_id         String?            @db.VarChar(128)
+  queue_name                    String?            @db.VarChar(64)
+  job_name                      String?            @db.VarChar(64)
+  job_id                        String?            @db.VarChar(255)
+  attempt                       Int?
+  max_attempts                  Int?
+  job_status                    String?            @db.VarChar(32)
+  queued_at                     DateTime?          @db.Timestamptz(6)
+  started_at                    DateTime?          @db.Timestamptz(6)
+  finished_at                   DateTime?          @db.Timestamptz(6)
+  metadata                      Json?
+  payload                       Json               @default("{}")
+  occurred_at                   DateTime           @db.Timestamptz(6)
+  received_at                   DateTime           @default(now()) @db.Timestamptz(6)
+  created_at                    DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at                    DateTime           @default(now()) @db.Timestamptz(6)
+  n8n_chat_history              n8n_chat_history?  @relation("n8n_chat_historyTon8n_chat_history", fields: [in_reply_to_external_event_id], references: [external_event_id], onDelete: SetNull, onUpdate: NoAction, map: "fk_n8n_chat_in_reply")
+  other_n8n_chat_history        n8n_chat_history[] @relation("n8n_chat_historyTon8n_chat_history")
+
+  @@index([actor_external_id, occurred_at(sort: Desc)], map: "idx_n8n_chat_actor_time")
+  @@index([direction, occurred_at(sort: Desc)], map: "idx_n8n_chat_direction_time")
+  @@index([queue_name, job_name, job_id], map: "idx_n8n_chat_job")
+  @@index([in_reply_to_external_event_id], map: "idx_n8n_chat_reply_to")
+  @@index([status, occurred_at(sort: Desc)], map: "idx_n8n_chat_status_time")
+  @@index([thread_external_id, occurred_at(sort: Desc)], map: "idx_n8n_chat_thread_time")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model n8n_message_sessions {
+  id                            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id                    String   @db.VarChar(255)
+  external_event_id             String   @unique @db.VarChar(255)
+  message_external_id           String?  @db.VarChar(255)
+  actor_external_id             String   @db.VarChar(255)
+  provider                      String   @db.VarChar(32)
+  object_type                   String   @db.VarChar(32)
+  source_channel                String?  @db.VarChar(32)
+  event_kind                    String   @db.VarChar(64)
+  direction                     String   @db.VarChar(16)
+  content_text                  String?
+  content_json                  Json     @default("{}")
+  in_reply_to_external_event_id String?  @db.VarChar(255)
+  status                        String   @default("received") @db.VarChar(32)
+  signal_type                   String?  @db.VarChar(64)
+  workflow_execution_id         String?  @db.VarChar(128)
+  occurred_at                   DateTime @db.Timestamptz(6)
+  received_at                   DateTime @default(now()) @db.Timestamptz(6)
+  created_at                    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at                    DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([actor_external_id, occurred_at(sort: Desc)], map: "idx_n8n_msg_sessions_actor_time")
+  @@index([session_id, occurred_at(sort: Desc)], map: "idx_n8n_msg_sessions_session_time")
+  @@index([signal_type], map: "idx_n8n_msg_sessions_signal")
+  @@index([status, occurred_at(sort: Desc)], map: "idx_n8n_msg_sessions_status_time")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model lifecycle_transition_rules {
+  id                     String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  target_state           actor_state
+  score_operator         score_operator?
+  score_threshold        Decimal?        @db.Decimal(10, 2)
+  required_current_state actor_state?
+  priority               Int
+  is_active              Boolean         @default(true)
+  description            String?
+  created_at             DateTime        @default(now()) @db.Timestamptz(6)
+
+  @@index([is_active, priority], map: "idx_lifecycle_transition_rules_active_priority")
+}
+
+model signal_scoring_rules {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  signal_type String   @unique @db.VarChar(100)
+  polarity    String   @db.VarChar(10)
+  delta       Decimal  @db.Decimal(10, 2)
+  is_active   Boolean  @default(true)
+  description String?
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([is_active], map: "idx_signal_scoring_rules_active")
+}
+
+model meta_inbox_contacts {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actor_external_id String   @db.VarChar(255)
+  object_type       String   @db.VarChar(32)
+  display_name      String   @default("Nuevo") @db.VarChar(120)
+  phone             String?  @db.VarChar(50)
+  email             String?  @db.VarChar(200)
+  notes             String?
+  city              String?  @db.VarChar(120)
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime @default(now()) @db.Timestamptz(6)
+  first_name        String?  @db.VarChar(120)
+  last_name         String?  @db.VarChar(120)
+  rut               String?  @db.VarChar(20)
+  address           String?  @db.VarChar(250)
+  region            String?  @db.VarChar(120)
+  comuna            String?  @db.VarChar(120)
+  metadata          Json     @default("{}")
+
+  @@unique([actor_external_id, object_type])
+}
+
+model stage_templates {
+  id             BigInt   @id @default(autoincrement())
+  stage_actual   String   @db.VarChar(128)
+  posicion       Int?     @db.SmallInt
+  posibles_match String
+  es_fallback    Boolean  @default(false)
+  procesa_datos  Boolean  @default(false)
+  dato_esperado  String?  @db.VarChar(128)
+  nuevo_stage    String   @db.VarChar(128)
+  tipo_respuesta String
+  activo         Boolean  @default(true)
+  created_at     DateTime @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime @default(now()) @db.Timestamptz(6)
+  stage_route    String?  @db.VarChar(64)
+  thread_flow    String?  @db.VarChar(32)
+  flow_order     Int?     @db.SmallInt
+  accion         String?  @db.VarChar(32)
+  decision       String?  @db.VarChar(32)
+  factible       Boolean?
+  modo_default   String?  @db.VarChar(64)
+
+  @@index([activo], map: "idx_stage_templates_activo")
+  @@index([thread_flow, flow_order], map: "idx_stage_templates_thread_flow")
+  @@index([nuevo_stage], map: "idx_stage_templates_nuevo_stage")
+  @@index([stage_actual], map: "idx_stage_templates_stage_actual")
+}
+
+model thread_events {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id          String   @db.VarChar(255)
+  thread_id           String?  @db.Uuid
+  actor_external_id   String   @db.VarChar(255)
+  object_type         String   @db.VarChar(32)
+  event_type          String   @db.VarChar(64)
+  event_source        String   @default("SYSTEM") @db.VarChar(32)
+  from_value          String?
+  to_value            String?
+  user_id             String?
+  username            String?
+  external_event_id   String?  @db.VarChar(255)
+  message_external_id String?  @db.VarChar(255)
+  direction           String?  @db.VarChar(16)
+  provider            String?  @db.VarChar(32)
+  source_channel      String?  @db.VarChar(32)
+  metadata            Json     @default("{}")
+  occurred_at         DateTime @default(now()) @db.Timestamptz(6)
+  created_at          DateTime @default(now()) @db.Timestamptz(6)
+  dedupe_key          String?  @unique
+
+  @@index([actor_external_id, object_type, occurred_at(sort: Desc)], map: "idx_thread_events_actor_object_time")
+  @@index([session_id, occurred_at(sort: Desc)], map: "idx_thread_events_session_time")
+  @@index([event_type, occurred_at(sort: Desc)], map: "idx_thread_events_type_time")
+}
+
+model thread_messages {
+  id                            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id                    String   @db.VarChar(255)
+  external_event_id             String   @unique @db.VarChar(255)
+  message_external_id           String?  @db.VarChar(255)
+  actor_external_id             String   @db.VarChar(255)
+  provider                      String   @default("META") @db.VarChar(32)
+  object_type                   String   @db.VarChar(32)
+  source_channel                String?  @db.VarChar(32)
+  event_kind                    String   @db.VarChar(64)
+  direction                     String   @db.VarChar(16)
+  content_text                  String?
+  content_json                  Json?
+  in_reply_to_external_event_id String?  @db.VarChar(255)
+  status                        String   @default("received") @db.VarChar(32)
+  occurred_at                   DateTime @db.Timestamptz(6)
+  received_at                   DateTime @default(now()) @db.Timestamptz(6)
+  created_at                    DateTime @default(now()) @db.Timestamptz(6)
+  updated_at                    DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([actor_external_id, object_type, occurred_at(sort: Desc)], map: "idx_thread_messages_actor_object_time")
+  @@index([direction], map: "idx_thread_messages_direction")
+  @@index([session_id, occurred_at(sort: Desc)], map: "idx_thread_messages_session_time")
+}
+
+model thread_offer_events {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id      String    @db.VarChar(255)
+  stage_actual    String    @db.VarChar(64)
+  tipo            String    @db.VarChar(32)
+  codigo          String    @db.VarChar(120)
+  nombre_plan     String    @db.VarChar(255)
+  precio_base     Decimal   @db.Decimal(12, 2)
+  descripcion     String?
+  precio_normal   Decimal?  @db.Decimal(12, 2)
+  url_archivo     String?
+  decision        String    @default("indefinido") @db.VarChar(32)
+  idempotency_key String?   @db.VarChar(180)
+  created_at      DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime? @db.Timestamptz(6)
+
+  @@unique([idempotency_key], map: "thread_offer_events_idempotency_key_uq")
+  @@index([created_at(sort: Desc)], map: "idx_thread_offer_events_created_at")
+  @@index([session_id, codigo], map: "idx_thread_offer_events_session_codigo")
+  @@index([session_id, decision], map: "idx_thread_offer_events_session_decision")
+  @@index([session_id], map: "idx_thread_offer_events_session_id")
+}
+
+/// This model contains an index with non-default null sort order and requires additional setup for migrations. Visit https://pris.ly/d/default-index-null-ordering for more info.
+model threads {
+  id                               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id                       String    @unique @db.VarChar(255)
+  actor_external_id                String    @db.VarChar(255)
+  object_type                      String    @db.VarChar(32)
+  source_channel                   String?   @db.VarChar(32)
+  thread_status                    String    @default("OPEN") @db.VarChar(32)
+  attention_mode                   String    @default("N8N") @db.VarChar(32)
+  thread_stage                     String    @default("inicio") @db.VarChar(64)
+  last_message_text                String?
+  last_direction                   String?   @db.VarChar(16)
+  last_message_at                  DateTime? @db.Timestamptz(6)
+  last_incoming_at                 DateTime? @db.Timestamptz(6)
+  last_outgoing_at                 DateTime? @db.Timestamptz(6)
+  opened_at                        DateTime  @default(now()) @db.Timestamptz(6)
+  paused_at                        DateTime? @db.Timestamptz(6)
+  archived_at                      DateTime? @db.Timestamptz(6)
+  closed_at                        DateTime? @db.Timestamptz(6)
+  metadata                         Json      @default("{}")
+  created_at                       DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at                       DateTime  @default(now()) @db.Timestamptz(6)
+  awaiting_first_incoming_delegate Boolean   @default(false)
+  thread_flow                      String?   @db.VarChar(32)
+  fca_session_id                   String?   @db.VarChar(64)
+  assigned_user_id                 Int?
+  assigned_at                      DateTime? @db.Timestamptz(6)
+  assignment_source                String?   @db.VarChar(32)
+  last_assigned_user_id            Int?
+  queue_entered_at                 DateTime? @db.Timestamptz(6)
+
+  @@index([actor_external_id, object_type], map: "idx_threads_actor_object")
+  @@index([thread_status, last_message_at(sort: Desc)], map: "idx_threads_status_last_message")
+  @@index([thread_flow], map: "idx_threads_thread_flow")
+  @@index([fca_session_id], map: "idx_threads_fca_session_id")
+  @@index([attention_mode, assigned_user_id, queue_entered_at(sort: Desc)], map: "idx_threads_assignment_queue")
+}
+
+/// Gestionadas por meta-inbox-schema.service.ts / settings.service.ts vía SQL
+/// crudo idempotente (ALTER TABLE ... IF NOT EXISTS), no por prisma migrate.
+/// Declaradas acá solo para que schema.prisma refleje la realidad de la BD.
+model thread_assignment_cursor {
+  scope_key    String   @id @db.VarChar(255)
+  last_user_id Int
+  updated_at   DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model thread_assignment_schedule {
+  id         BigInt   @id @default(autoincrement())
+  weekday    Int      @db.SmallInt
+  start_time DateTime @db.Time(6)
+  end_time   DateTime @db.Time(6)
+  is_enabled Boolean  @default(true)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([weekday, start_time], map: "idx_thread_assignment_schedule_weekday")
+}
+
+model thread_assignment_settings {
+  id                        Int      @id @default(1)
+  mode                      String   @db.VarChar(30)
+  assignment_scope          String   @db.VarChar(30)
+  allow_reassignment        Boolean  @default(true)
+  auto_assign_on_human      Boolean  @default(true)
+  sticky_assignment         Boolean  @default(false)
+  timezone                  String   @default("America/Santiago") @db.VarChar(120)
+  max_open_threads_per_user Int?
+  updated_at                DateTime @default(now()) @db.Timestamptz(6)
+  queue_warning_minutes     Int      @default(10)
+  queue_critical_minutes    Int      @default(30)
+}
+
+model user_phone_access {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    Int
+  phone      String   @db.VarChar(50)
+  label      String?  @db.VarChar(120)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([user_id, phone], map: "user_phone_access_user_id_phone_key")
+  @@index([phone], map: "idx_user_phone_access_phone")
+  @@index([user_id], map: "idx_user_phone_access_user_id")
+}
+
+enum actor_state {
+  NEW
+  CHURNED
+  QUALIFIED
+  BLOCKED
+}
+
+enum score_operator {
+  lt
+  lte
+  gt
+  gte
+  eq
+}
+
+enum meta_object_type {
+  PAGE
+  INSTAGRAM
+  WHATSAPP
+  FACEBOOK
+}
+
+enum pipeline_type {
+  MESSAGES
+  CHANGES
+  TRANSITIONS
+}
+
+enum provider_type {
+  META
+  BAILEYS
+  FCA
+}
+
+enum offer_modality {
+  POST_A_POST
+  SALTA
+  PRE_A_POST
+  ALTA
+}
+
+enum employee_status {
+  ACTIVE
+  SUSPENDED
+  TERMINATED
+}
+
+enum employment_modality {
+  PART_TIME
+  FULL_TIME
+}
+
+enum employment_contract_type {
+  INDEFINITE
+  FIXED_TERM
+  WORK_OR_SERVICE
+}
+
+enum employee_role_type {
+  SELLER
+  SUPERVISOR
+  ADMINISTRATIVE
+}
+
+enum commission_package_status {
+  CALCULATED
+  APPROVED
+  PACKAGED
+  LIQUIDATED
+  ANNULLED
+}
+
+enum payroll_run_status {
+  DRAFT
+  CALCULATED
+  APPROVED
+  PAID
+  ANNULLED
+}
+
+enum payroll_component_type {
+  BASE_SALARY
+  FIXED_GRATIFICATION
+  POINT_BONUS
+  SALES_COMMISSION
+  WEEKLY_REST
+  QUALITY_BONUS
+  VACATION_BONUS
+  LEGAL_DISCOUNT
+  MANUAL_ADJUSTMENT
+}
+
+enum vacation_period_status {
+  ACTIVE
+  ANNULLED
+}
+
+enum legal_deduction_type {
+  AFP
+  HEALTH
+  UNEMPLOYMENT
+  OTHER
+}
+
+enum holiday_type {
+  PUBLIC
+  RELIGIOUS
+  COMPANY
+  OTHER
+}
+
+enum lead_type {
+  DESCONOCIDO
+  LEAD
+  ORGANICO
+}
+
+enum lead_age_range {
+  NO_DEFINIDO
+  RANGO_18_24
+  RANGO_25_34
+  RANGO_35_44
+  RANGO_45_54
+  RANGO_55_64
+  RANGO_65_PLUS
+}
+
+enum lead_sex {
+  NO_IDENTIFICADO
+  MASCULINO
+  FEMENINO
+}
+
+enum lead_result {
+  EN_PROCESO
+  GANADO
+  PERDIDO
+}
+
+enum lead_lost_at_stage {
+  SYSTEM
+  N8N
+  HUMAN
+  SIMPLIFICA
+}
+
+enum lead_lost_at_substage {
+  QUEUE
+  ATTENTION
+}
+
+/// Catálogo de ofertas: (code + modality) determina level (1-9) y points (0–3 en pasos de 0.5)
+model offer {
+  id         Int            @id @default(autoincrement())
+  code       String         @db.VarChar(20)
+  modality   offer_modality
+  level      Int
+  points     Decimal        @db.Decimal(3, 1)
+  created_at DateTime?      @default(now())
+  updated_at DateTime?      @updatedAt
+
+  sales sale_record[]
+
+  @@unique([code, modality])
+  @@map("offers")
+}
+
+/// Matriz de precios: level (1-9) × range (1-3) → price
+/// range 1: total_points < 20 | range 2: 20 ≤ total_points ≤ 35 | range 3: total_points > 35
+model price_level {
+  id         Int       @id @default(autoincrement())
+  level      Int
+  range      Int
+  price      Int
+  created_at DateTime? @default(now())
+  updated_at DateTime? @updatedAt
+
+  @@unique([level, range])
+}
+
+/// Tramos configurables de bono movil por puntos acumulados.
+model commission_point_tier {
+  id           Int      @id @default(autoincrement())
+  label        String   @db.VarChar(100)
+  min_points   Decimal  @db.Decimal(8, 2)
+  max_points   Decimal? @db.Decimal(8, 2)
+  bonus_amount Int
+  active       Boolean  @default(true)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([active, min_points], map: "idx_commission_point_tier_active_range")
+}
+
+/// Reglas parametrizables de descuentos legales por institucion.
+/// Permite calcular descuentos reales segun AFP/salud/etc. configurada en el colaborador.
+model legal_deduction_rule {
+  id             Int                  @id @default(autoincrement())
+  type           legal_deduction_type
+  provider_name  String               @db.VarChar(120)
+  label          String               @db.VarChar(160)
+  percentage     Decimal              @db.Decimal(7, 4)
+  fixed_amount   Int                  @default(0)
+  taxable_base   String               @default("TAXABLE_GROSS") @db.VarChar(80)
+  effective_from DateTime             @db.Date
+  effective_to   DateTime?            @db.Date
+  active         Boolean              @default(true)
+  created_at     DateTime             @default(now()) @db.Timestamptz(6)
+  updated_at     DateTime             @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([type, provider_name, active, effective_from], map: "idx_legal_deduction_rule_lookup")
+  @@index([active], map: "idx_legal_deduction_rule_active")
+}
+
+/// Paquete comisionable calculado desde un periodo comercial y pagable con desfase.
+model commission_package {
+  id                        Int                       @id @default(autoincrement())
+  origin_year               Int                       @db.SmallInt
+  origin_month              Int                       @db.SmallInt
+  payment_year              Int                       @db.SmallInt
+  payment_month             Int                       @db.SmallInt
+  status                    commission_package_status @default(CALCULATED)
+  employee_count            Int                       @default(0)
+  sales_count               Int                       @default(0)
+  total_points              Decimal                   @default(0) @db.Decimal(10, 2)
+  commissionable_points     Decimal                   @default(0) @db.Decimal(10, 2)
+  point_bonus_total         Int                       @default(0)
+  sales_commission_total    Int                       @default(0)
+  commercial_variable_total Int                       @default(0)
+  snapshot                  Json
+  calculated_at             DateTime                  @default(now()) @db.Timestamptz(6)
+  approved_at               DateTime?                 @db.Timestamptz(6)
+  annulled_at               DateTime?                 @db.Timestamptz(6)
+  created_at                DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at                DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@unique([origin_year, origin_month], map: "uq_commission_package_origin_period")
+  @@index([payment_year, payment_month], map: "idx_commission_package_payment_period")
+  @@index([status], map: "idx_commission_package_status")
+}
+
+/// Calendario propio de feriados/no laborales para calculos de remuneracion.
+/// Se recarga por ano desde CSV para congelar la fuente usada por el negocio.
+model holiday_calendar {
+  id           Int          @id @default(autoincrement())
+  date         DateTime     @unique @db.Date
+  year         Int          @db.SmallInt
+  name         String       @db.VarChar(160)
+  type         holiday_type @default(PUBLIC)
+  paid         Boolean      @default(true)
+  active       Boolean      @default(true)
+  source_label String?      @db.VarChar(120)
+  created_at   DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime     @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([year, active], map: "idx_holiday_calendar_year_active")
+  @@index([date], map: "idx_holiday_calendar_date")
+}
+
+/// Corrida mensual de remuneraciones generada desde el preview y congelada como snapshot.
+model payroll_run {
+  id                             Int                       @id @default(autoincrement())
+  year                           Int                       @db.SmallInt
+  month                          Int                       @db.SmallInt
+  status                         payroll_run_status        @default(DRAFT)
+  employee_count                 Int                       @default(0)
+  package_count                  Int                       @default(0)
+  labor_days_count               Int                       @default(0)
+  payable_non_working_days_count Int                       @default(0)
+  base_salary_total              Int                       @default(0)
+  fixed_gratification_total      Int                       @default(0)
+  point_bonus_total              Int                       @default(0)
+  sales_commission_total         Int                       @default(0)
+  weekly_rest_total              Int                       @default(0)
+  quality_bonus_total            Int                       @default(0)
+  vacation_bonus_total           Int                       @default(0)
+  taxable_gross_total            Int                       @default(0)
+  legal_discounts_total          Int                       @default(0)
+  net_payable_total              Int                       @default(0)
+  package_ids                    Int[]                     @default([])
+  snapshot                       Json
+  calculated_at                  DateTime                  @default(now()) @db.Timestamptz(6)
+  approved_at                    DateTime?                 @db.Timestamptz(6)
+  paid_at                        DateTime?                 @db.Timestamptz(6)
+  annulled_at                    DateTime?                 @db.Timestamptz(6)
+  created_at                     DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at                     DateTime                  @default(now()) @updatedAt @db.Timestamptz(6)
+  employee_results               payroll_employee_result[]
+
+  @@unique([year, month], map: "uq_payroll_run_period")
+  @@index([status], map: "idx_payroll_run_status")
+}
+
+/// Resultado congelado por colaborador dentro de una corrida mensual.
+model payroll_employee_result {
+  id                   Int                 @id @default(autoincrement())
+  payroll_run_id       Int
+  payroll_run          payroll_run         @relation(fields: [payroll_run_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_payroll_employee_result_run")
+  employee_profile_id  Int
+  employee_profile     employee_profile    @relation(fields: [employee_profile_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "fk_payroll_employee_result_employee_profile")
+  user_id              Int
+  user                 usuarios            @relation("payroll_employee_result_user_idTousuarios", fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "fk_payroll_employee_result_user")
+  username             String              @db.VarChar(100)
+  full_name            String              @db.VarChar(200)
+  run                  String?             @db.VarChar(20)
+  base_salary          Int                 @default(0)
+  fixed_gratification  Int                 @default(0)
+  point_bonus          Int                 @default(0)
+  sales_commission     Int                 @default(0)
+  weekly_rest          Int                 @default(0)
+  quality_bonus        Int                 @default(0)
+  vacation_bonus       Int                 @default(0)
+  taxable_gross        Int                 @default(0)
+  legal_discounts      Int                 @default(0)
+  net_payable_estimate Int                 @default(0)
+  package_ids          Int[]               @default([])
+  warnings             String[]            @default([])
+  snapshot             Json
+  created_at           DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime            @default(now()) @updatedAt @db.Timestamptz(6)
+  components           payroll_component[]
+
+  @@unique([payroll_run_id, employee_profile_id], map: "uq_payroll_employee_result_run_employee")
+  @@index([user_id], map: "idx_payroll_employee_result_user")
+}
+
+/// Componentes explicitos que explican el total por colaborador.
+model payroll_component {
+  id                         Int                     @id @default(autoincrement())
+  payroll_employee_result_id Int
+  payroll_employee_result    payroll_employee_result @relation(fields: [payroll_employee_result_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_payroll_component_employee_result")
+  type                       payroll_component_type
+  label                      String                  @db.VarChar(120)
+  amount                     Int                     @default(0)
+  taxable                    Boolean                 @default(true)
+  editable                   Boolean                 @default(false)
+  source                     String                  @db.VarChar(80)
+  metadata                   Json                    @default("{}")
+  created_at                 DateTime                @default(now()) @db.Timestamptz(6)
+  updated_at                 DateTime                @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@unique([payroll_employee_result_id, type], map: "uq_payroll_component_employee_type")
+  @@index([type], map: "idx_payroll_component_type")
+}
+
+/// Periodos de vacaciones usados para calcular bono vacaciones mensual.
+model vacation_period {
+  id                  Int                    @id @default(autoincrement())
+  employee_profile_id Int
+  employee_profile    employee_profile       @relation(fields: [employee_profile_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_vacation_period_employee_profile")
+  user_id             Int
+  user                usuarios               @relation("vacation_period_user_idTousuarios", fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_vacation_period_user")
+  start_date          DateTime               @db.Date
+  end_date            DateTime               @db.Date
+  status              vacation_period_status @default(ACTIVE)
+  notes               String?                @db.VarChar(300)
+  created_at          DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime               @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([user_id, start_date, end_date], map: "idx_vacation_period_user_dates")
+  @@index([status], map: "idx_vacation_period_status")
+}
+
+/// Acumulado de puntos por mes-año; determina el rango activo del mes
+model points_level {
+  id           Int       @id @default(autoincrement())
+  year         Int       @db.SmallInt
+  month        Int       @db.SmallInt
+  total_points Decimal   @default(0) @db.Decimal(8, 1)
+  created_at   DateTime? @default(now())
+  updated_at   DateTime? @updatedAt
+
+  @@unique([year, month])
+}
+
+/// Ventas manuales. level_price, points y offers_price se calculan automáticamente.
+/// offers_price se recalcula en bulk cuando total_points del mes cruza 20 o supera 35.
+model sale_record {
+  id              Int            @id @default(autoincrement())
+  fecha           DateTime       @db.Date
+  run             String         @db.VarChar(12)
+  full_name       String         @db.VarChar(200)
+  phone           String         @db.VarChar(30)
+  address         String         @db.VarChar(300)
+  city            String         @db.VarChar(100)
+  province        String         @db.VarChar(100)
+  country         String         @db.VarChar(100)
+  contract_number String         @db.VarChar(100)
+  modality        offer_modality
+  offers_code     String         @db.VarChar(20)
+  offer_id        Int
+  offer           offer          @relation(fields: [offer_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  level_price     Int
+  points          Decimal        @db.Decimal(3, 1)
+  offers_price    Int
+  seller_user_id  Int?
+  seller          usuarios?      @relation("sale_record_seller_user_idTousuarios", fields: [seller_user_id], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "fk_sale_record_seller_user")
+  session_id      String?        @db.VarChar(255)
+  deleted_at      DateTime?      @db.Timestamptz(6)
+  created_at      DateTime       @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime       @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@index([fecha(sort: Desc)], map: "idx_sale_record_fecha")
+  @@index([offer_id], map: "idx_sale_record_offer")
+  @@index([seller_user_id], map: "idx_sale_record_seller_user")
+  @@index([session_id], map: "idx_sale_record_session")
+  @@index([deleted_at], map: "idx_sale_record_deleted_at")
+  @@map("sales_record")
+}
+
+model fca_marketplace_leads {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  source_id          String?   @db.VarChar
+  session_id         String?   @db.VarChar
+  actor_external_id  String?   @db.VarChar
+  source_url         String?
+  title              String?
+  description        String?
+  image_url          String?
+  first_message_text String?
+  metadata           Json?
+  first_seen_at      DateTime? @db.Timestamptz(6)
+  last_seen_at       DateTime? @db.Timestamptz(6)
+  seen_count         Int?      @default(0)
+  created_at         DateTime? @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime? @updatedAt @db.Timestamptz(6)
+
+  @@unique([source_id, session_id], name: "uq_fca_marketplace_leads_source_session")
+  @@index([source_id, first_seen_at(sort: Desc)], name: "idx_fca_marketplace_leads_source_seen")
+  @@index([session_id], name: "idx_fca_marketplace_leads_session")
+}
+
+model wa_ad_leads {
+  id                 String    @id @default(uuid()) @db.Uuid
+  source_id          String?
+  session_id         String?   @db.VarChar
+  actor_external_id  String?   @db.VarChar
+  pn_jid             String?   @db.VarChar
+  lid_jid            String?   @db.VarChar
+  source_url         String?
+  title              String?
+  thumbnail_url      String?
+  original_image_url String?
+  first_message_text String?
+  metadata           Json?
+  first_seen_at      DateTime? @db.Timestamptz(6)
+  last_seen_at       DateTime? @db.Timestamptz(6)
+  seen_count         Int?      @default(0)
+  created_at         DateTime? @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime? @updatedAt @db.Timestamptz(6)
+
+  @@index([source_id, first_seen_at(sort: Desc)], name: "idx_wa_ad_leads_source_seen")
+  @@index([session_id], name: "idx_wa_ad_leads_session")
+}
+
+model meta_fanpage_ad_leads {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id         String?   @unique @db.VarChar
+  actor_external_id  String?   @db.VarChar
+  ad_id              String?   @db.VarChar
+  ad_name            String?   @db.VarChar
+  adgroup_id         String?   @db.VarChar
+  ref                String?   @db.VarChar
+  source             String?   @db.VarChar
+  type               String?   @db.VarChar
+  first_message_text String?
+  metadata           Json?
+  first_seen_at      DateTime? @db.Timestamptz(6)
+  last_seen_at       DateTime? @db.Timestamptz(6)
+  seen_count         Int       @default(0)
+  created_at         DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime? @updatedAt @db.Timestamptz(6)
+
+  @@index([session_id], name: "idx_meta_fanpage_ad_leads_session")
+  @@index([ad_id, first_seen_at(sort: Desc)], name: "idx_meta_fanpage_ad_leads_ad_seen")
+}
+
+model lead_sales_analysis {
+  id                 String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  session_id         String                 @unique @db.VarChar(255)
+  lead_type          lead_type              @default(DESCONOCIDO)
+  age_range          lead_age_range         @default(NO_DEFINIDO)
+  sex                lead_sex               @default(NO_IDENTIFICADO)
+  customer_type      String                 @default("NO_DEFINIDO") @db.VarChar(128)
+  purchase_intent    String                 @default("NO_DEFINIDO") @db.VarChar(128)
+  result             lead_result            @default(EN_PROCESO)
+  plan_contracted    String?                @db.VarChar
+  sale_type          String?                @db.VarChar(128)
+  loss_reason        String?                @db.VarChar(128)
+  lost_at_stage      lead_lost_at_stage?
+  lost_at_substage   lead_lost_at_substage?
+  verbalization_tags String[]
+  verbalization_text String?
+  sales_closed       Boolean                @default(false)
+  created_at         DateTime               @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime?              @updatedAt @db.Timestamptz(6)
+
+  precios_planes precios_planes? @relation(fields: [plan_contracted], references: [codigo], onDelete: SetNull, onUpdate: NoAction, map: "lead_sales_analysis_plan_fk")
+
+  @@index([session_id], name: "idx_lead_sales_analysis_session")
+  @@index([result], name: "idx_lead_sales_analysis_result")
+  @@index([lead_type], name: "idx_lead_sales_analysis_lead_type")
+}
+
+model lead_catalog_options {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  category   String    @db.VarChar(64)
+  value      String    @db.VarChar(128)
+  label      String    @db.VarChar(255)
+  sort_order Int       @default(0)
+  active     Boolean   @default(true)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime? @updatedAt @db.Timestamptz(6)
+
+  @@unique([category, value], name: "lead_catalog_options_category_value")
+  @@index([category, active, sort_order], name: "idx_lead_catalog_options_category_active")
+}
+
+model thread_stage_history {
+  id              BigInt   @id @default(autoincrement())
+  session_id      String   @db.VarChar(255)
+  stage           String   @db.VarChar(64)
+  nota            String?  @db.Text
+  selected_option String?  @db.VarChar(128)
+  next_stage      String?  @db.VarChar(64)
+  action          String   @default("avanzar") @db.VarChar(32)
+  status          String   @default("pendiente") @db.VarChar(32)
+  created_by      Int?
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([session_id], map: "idx_thread_stage_history_session")
+  @@index([session_id, status], map: "idx_thread_stage_history_session_status")
+  @@map("thread_stage_history")
+}
+
+/// Configuración de comportamiento por canal de integración.
+/// Una fila por integration_type; se precarga con defaults al crear la tabla.
+model integration_config {
+  id                         Int              @id @default(autoincrement())
+  integration_type           integration_type @unique
+  welcome_enabled            Boolean          @default(true)
+  welcome_text               String?          @db.Text
+  simplifica_enabled         Boolean          @default(false)
+  enabled_tramites           Json?
+  updated_at                 DateTime         @default(now()) @updatedAt @db.Timestamptz(6)
+
+  @@map("integration_config")
+}
+
+enum integration_type {
+  WHATSAPP
+  META_PAGE
+  META_INSTAGRAM
+  FCA
+}

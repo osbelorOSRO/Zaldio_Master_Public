@@ -1,0 +1,392 @@
+/* ============================================================
+   ÁGORA — Design Tokens
+   Convención: shadcn/ui + extensiones propias
+   Paleta: Dark futurista naranja/cyan
+   Fuente: Poppins
+   ============================================================ */
+
+:root {
+  /* ── Base ─────────────────────────────────────────────────────────
+     Tokens que participan en algún className `token/NN` (opacidad Tailwind)
+     se guardan como canales "R G B" en vez de hex — es la convención
+     shadcn/ui: sin el placeholder <alpha-value>, Tailwind no puede inyectar
+     el canal alfa en un hex y descarta la clase entera sin generar CSS.
+     Todo consumo directo de estos vía var(--x) en CSS/TSX debe envolverse
+     en rgb(var(--x)) — ver tailwind.config.ts para el mapeo de colores. ── */
+  --background:          8 13 26;
+  --foreground:          242 242 242;
+
+  /* ── Superficies — azul marino oscuro ────────────────────── */
+  --card:                15 21 37;
+  --card-foreground:     #F2F2F2;
+
+  --popover:             #1A2436;
+  --popover-foreground:  #F2F2F2;
+
+  /* ── Acción primaria (naranja — solo iconos accionables y badges) */
+  --primary:             249 115 22;
+  --primary-foreground:  #ffffff;
+  --primary-hover:       #EA580C;
+
+  /* ── Acción secundaria ────────────────────────────────────── */
+  --secondary:           20 28 44;
+  --secondary-foreground: #B0B0B0;
+
+  /* ── Texto atenuado y superficies neutras ─────────────────── */
+  --muted:               12 17 32;
+  --muted-foreground:    120 120 120;
+
+  /* ── Estado hover/activo de elementos interactivos ───────── */
+  --accent:              #1A2436;
+  --accent-foreground:   #F2F2F2;
+
+  /* ── Semánticos de estado ─────────────────────────────────── */
+  --destructive:         220 38 38;
+  --destructive-foreground: #ffffff;
+  --success:             34 197 94;
+  --success-foreground:  #ffffff;
+  --warning:             245 158 11;
+  --warning-foreground:  #000000;
+
+  /* ── Bordes e inputs ──────────────────────────────────────── */
+  --border:              30 42 62;
+  --border-primary:      #F97316;
+  --input:               20 28 44;
+  --ring:                #F97316;
+
+  /* ── Superficies de capa (sin blur — planas) ──────────────── */
+  --glass-bg-sm:         #0F1525;
+  --glass-bg-md:         #1A2436;
+  --glass-bg-lg:         #1E2D40;
+  --glass-border:        #1E2A3E;
+
+  /* ── Chat bubbles ────────────────────────────────────────── */
+  --bubble-outgoing:     #141C2C;
+
+  /* ── Gradiente de fondo — sin usar, se mantiene como stub ── */
+  --gradient-bg:         var(--background);
+  --topography-background: url("/topografy_background.svg");
+  --topography-opacity:        0.03;
+  --topography-opacity-global: 0.03;
+
+  /* ── Tipografía ───────────────────────────────────────────── */
+  --font-sans:      'Poppins', sans-serif;
+  --radius-sm:      0.375rem;
+  --radius-md:      0.5rem;
+  --radius-lg:      0.75rem;
+  --radius-xl:      1rem;
+  --radius-full:    9999px;
+
+  /* ============================================================
+     Aliases de compatibilidad
+     Permiten que el código existente no rompa mientras se migra
+     componente por componente. NO usar en código nuevo.
+     ============================================================ */
+  --fondoPagina:        var(--background);
+  --colorFondoOscuro:   var(--background);
+  --colorFondoClaro:    var(--secondary);
+  --fondoCard:          var(--card);
+  --fondoClient:        var(--muted);
+  --fondoSection:       var(--muted);
+  --azulPrimario:       var(--primary);
+  --azulOscuro:         var(--muted-foreground);
+  --textoClaro:         var(--foreground);
+  --textoOscuro:        var(--foreground);
+  --textoSecundario:    var(--muted-foreground);
+  --textoTimestamp:     var(--muted-foreground);
+  --textoInput:         var(--foreground);
+  --textoOutput:        var(--foreground);
+  --textoTag:           var(--muted-foreground);
+  --fondoInput:         var(--input);
+  --fondoOutput:        var(--muted);
+  --borde:              var(--border);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  background-color: rgb(var(--background));
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: var(--topography-background) center top / cover no-repeat;
+  opacity: var(--topography-opacity-global);
+  transform: translateZ(0);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+html, body {
+  overscroll-behavior-y: none;
+}
+
+/* ── Scrollbar global ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+::-webkit-scrollbar-thumb {
+  background: #2D2D2D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444444;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2D2D2D #111111;
+}
+
+/* Alias para elementos que usan la clase explícita */
+.scrollbar-custom {
+  scrollbar-width: thin;
+  scrollbar-color: #2D2D2D #111111;
+}
+
+/* Eliminar tap-highlight layer sobre <a> y <button> en mobile */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevenir auto-zoom de Chrome Android al enfocar inputs con font < 16px */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* En móvil: eliminar box-shadows pesados — los valores rgba en box-shadow
+   (shadow-lg/xl/2xl de Tailwind) requieren alpha blending GPU en cada frame
+   de scroll. El sidebar fixed con sombra rgba es especialmente dañino porque
+   su sombra se extiende sobre los tiles scrolleados, forzando repintura en
+   cada frame. En desktop se mantienen. */
+@media (max-width: 768px) {
+  .shadow-sm,
+  .shadow,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl,
+  .shadow-inner {
+    box-shadow: none !important;
+  }
+}
+
+/* En móvil: desactivar backdrop-filter — genera compositor layer por elemento. */
+@media (max-width: 768px) {
+  .glass-sm,
+  .glass-md,
+  .glass-lg,
+  .backdrop-blur-sm,
+  .backdrop-blur,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl,
+  .backdrop-blur-3xl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ============================================================
+   Tipografía de componentes — patrones reutilizables
+   Usar estas clases en lugar de repetir grupos de Tailwind.
+   ============================================================ */
+
+/* Sidebar — ícono activo con trazo más grueso */
+aside [aria-current="page"] svg {
+  stroke-width: 2.5;
+}
+
+/* Etiqueta de sección (sobre el H1) */
+.page-label {
+  font-size: 0.875rem;      /* text-sm */
+  font-weight: 500;
+  color: rgb(var(--muted-foreground));
+}
+
+/* Título principal de página */
+.page-title {
+  font-size: 1.875rem;      /* text-3xl */
+  line-height: 1.2;
+  font-weight: 700;         /* font-bold */
+  color: rgb(var(--foreground));
+}
+
+/* Subtítulo descriptivo debajo del título */
+.page-subtitle {
+  font-size: 0.875rem;      /* text-sm */
+  color: rgb(var(--muted-foreground));
+}
+
+/* Título de card/sección interna */
+.section-title {
+  font-size: 0.75rem;       /* text-xs */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--secondary-foreground);
+}
+
+/* Label de campo de formulario */
+.field-label {
+  display: block;
+  font-size: 0.625rem;      /* text-[10px] */
+  font-weight: 500;         /* font-medium */
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgb(var(--muted-foreground));
+  margin-bottom: 0.125rem;
+}
+
+/* ============================================================
+   Clases de layout global
+   ============================================================ */
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+  align-items: center;
+  justify-items: center;
+  column-gap: clamp(2rem, 6vw, 7rem);
+  box-sizing: border-box;
+  min-height: 100svh;
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.background-animation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: min(420px, 88%);
+  z-index: 1;
+}
+
+.login-content {
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: 2rem 1rem;
+    gap: 1rem;
+  }
+  .background-animation {
+    width: min(280px, 85vw);
+  }
+}
+
+/* ============================================================
+   Light mode — stub listo, activar con clase .light en <html>
+   ============================================================ */
+.light {
+  /* Fondo base — pastel azulado, no blanco puro */
+  --background:          230 231 245;  /* #E6E7F5 */
+  --foreground:          0 0 0;        /* negro — texto */
+
+  /* Superficies elevadas (cards, popovers, inputs, secundario, muted) —
+     todas resaltan sobre --background con el mismo tono */
+  --card:                240 240 250;  /* #F0F0FA */
+  --card-foreground:     #000000;
+
+  --popover:             #F0F0FA;
+  --popover-foreground:  #000000;
+
+  /* Acción primaria — se mantiene igual, hover naranja original */
+  --primary:             249 115 22;  /* #F97316 */
+  --primary-foreground:  #ffffff;
+  --primary-hover:       #EA580C;
+  --primary-glow:        #F4893B;
+
+  --secondary:           240 240 250;  /* #F0F0FA */
+  --secondary-foreground: #000000;
+
+  --muted:               240 240 250;  /* #F0F0FA */
+  --muted-foreground:    0 0 0;        /* negro */
+
+  --accent:              #FEF3EC;
+  --accent-foreground:   #000000;
+
+  /* Bordes de íconos y demás elementos sobre las superficies — negro */
+  --border:              0 0 0;
+  --border-primary:      #C4621E;
+  --input:               240 240 250;  /* #F0F0FA */
+  --ring:                #F97316;
+
+  --glass-bg-sm:         #F5F5F5;
+  --glass-bg-md:         #F9F9F9;
+  --glass-bg-lg:         #FAFAFA;
+  --glass-border:        #DEDEDE;
+
+  --gradient-bg:         none;
+  --bubble-outgoing:     #FEF3EC;
+  --topography-background: url("/topografy_background_orange.svg");
+  --topography-opacity:        0.03;
+  --topography-opacity-global: 0.03;
+}
+
+/* ============================================================
+   Toasts (componente propio src/components/toast) — fondo oscuro +
+   texto claro en AMBOS temas. Todo el estilo vive aquí (CSS compilado,
+   servido desde 'self'); el componente NO inyecta <style> en runtime,
+   por eso style-src puede ir SIN 'unsafe-inline'.
+   Tokens FIJOS en oscuro (no se sobrescriben en .light) para que las
+   notificaciones nunca queden con fondo blanco.
+   ============================================================ */
+:root {
+  --toast-bg:             #0F1525;  /* = --card (dark) */
+  --toast-text:           #F2F2F2;  /* = --foreground (dark) */
+  --toast-border:         #1E2A3E;  /* = --border (dark) */
+  --toast-accent-error:   #dc2626;  /* = --destructive */
+  --toast-accent-success: #22c55e;  /* = --success */
+}
+
+.toast-card {
+  background-color: var(--toast-bg);
+  color: var(--toast-text);
+  border: 1px solid var(--toast-border);
+  border-left-width: 3px;
+  /* Animación entrada/salida (controlada por data-state desde el componente). */
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.toast-card[data-state="closed"] { opacity: 0; transform: translateX(1rem); }
+.toast-card[data-state="open"]   { opacity: 1; transform: translateX(0); }
+
+/* Acento de color por tipo: borde izquierdo + icono. */
+.toast-card[data-type="error"]   { border-left-color: var(--toast-accent-error); }
+.toast-card[data-type="success"] { border-left-color: var(--toast-accent-success); }
+.toast-icon[data-type="error"]   { color: var(--toast-accent-error); }
+.toast-icon[data-type="success"] { color: var(--toast-accent-success); }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-card { transition: none; }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "@agora/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Schemas Zod y tipos TypeScript para contratos interservicio de la plataforma Agora",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./shared": {
+      "require": "./dist/shared/base.js",
+      "import": "./dist/shared/base.js",
+      "types": "./dist/shared/base.d.ts"
+    },
+    "./websocket": {
+      "require": "./dist/websocket/index.js",
+      "import": "./dist/websocket/index.js",
+      "types": "./dist/websocket/index.d.ts"
+    },
+    "./wa-backend": {
+      "require": "./dist/wa-backend/index.js",
+      "import": "./dist/wa-backend/index.js",
+      "types": "./dist/wa-backend/index.d.ts"
+    },
+    "./fb": {
+      "require": "./dist/fb/index.js",
+      "import": "./dist/fb/index.js",
+      "types": "./dist/fb/index.d.ts"
+    },
+    "./meta": {
+      "require": "./dist/meta/index.js",
+      "import": "./dist/meta/index.js",
+      "types": "./dist/meta/index.d.ts"
+    },
+    "./n8n": {
+      "require": "./dist/n8n/index.js",
+      "import": "./dist/n8n/index.js",
+      "types": "./dist/n8n/index.d.ts"
+    },
+    "./master": {
+      "require": "./dist/master/index.js",
+      "import": "./dist/master/index.js",
+      "types": "./dist/master/index.d.ts"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "shared":     ["dist/shared/base.d.ts"],
+      "websocket":  ["dist/websocket/index.d.ts"],
+      "wa-backend": ["dist/wa-backend/index.d.ts"],
+      "fb":         ["dist/fb/index.d.ts"],
+      "meta":       ["dist/meta/index.d.ts"],
+      "n8n":        ["dist/n8n/index.d.ts"],
+      "master":     ["dist/master/index.d.ts"]
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "docs": "node ../../scripts/generate-contracts-docs.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

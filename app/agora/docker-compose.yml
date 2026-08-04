@@ -1,0 +1,321 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: panel_frontend
+    restart: always
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:5173:8080"
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    working_dir: /app
+    environment:
+      FRONTEND_RUNTIME_API_URL: "${FRONTEND_RUNTIME_API_URL:-}"
+      FRONTEND_RUNTIME_WEBSOCKET_URL: "${FRONTEND_RUNTIME_WEBSOCKET_URL:-}"
+      FRONTEND_RUNTIME_MEDIA_BASE_URL: "${FRONTEND_RUNTIME_MEDIA_BASE_URL:-}"
+      FRONTEND_RUNTIME_WA_PUBLIC_URL: "${FRONTEND_RUNTIME_WA_PUBLIC_URL:-}"
+      FRONTEND_APP_SCOPE: "${FRONTEND_APP_SCOPE:-tenant}"
+      FRONTEND_API_UPSTREAM: "${FRONTEND_API_UPSTREAM:-http://backend:4001}"
+      FRONTEND_WS_UPSTREAM: "${FRONTEND_WS_UPSTREAM:-http://websocket:5050}"
+      FRONTEND_WA_UPSTREAM: "${FRONTEND_WA_UPSTREAM:-http://wa_backend:3000}"
+      FRONTEND_CSP_SCRIPT_SRC: "${FRONTEND_CSP_SCRIPT_SRC:-'self' 'unsafe-inline'}"
+      FRONTEND_CSP_STYLE_SRC: "${FRONTEND_CSP_STYLE_SRC:-'self' https://fonts.googleapis.com}"
+      FRONTEND_CSP_FONT_SRC: "${FRONTEND_CSP_FONT_SRC:-'self' https://fonts.gstatic.com}"
+      FRONTEND_CSP_CONNECT_SRC: "${FRONTEND_CSP_CONNECT_SRC:-'self' ${WA_PUBLIC_URL} ${FRONTEND_RUNTIME_WA_PUBLIC_URL:-} ${WA_WS_PUBLIC_URL:-} ${N8N_PUBLIC_URL}}"
+      FRONTEND_CSP_IMG_SRC: "${FRONTEND_CSP_IMG_SRC:-'self' data: blob: ${MEDIA_BASE_URL} https://facebook.com https://www.facebook.com https://*.facebook.com https://fbcdn.net https://*.fbcdn.net https://pps.whatsapp.net https://lookaside.fbsbx.com}"
+      FRONTEND_CSP_MEDIA_SRC: "${FRONTEND_CSP_MEDIA_SRC:-'self' data: blob: ${MEDIA_BASE_URL}}"
+
+  frontend-master:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: panel_frontend_master
+    restart: always
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:5174:8080"
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    working_dir: /app
+    env_file:
+      - ${MASTER_ENV_FILE:-../env/dev.local1.master.secrets.env}
+    environment:
+      FRONTEND_APP_SCOPE: "master"
+
+  websocket:
+    build:
+      context: ..
+      dockerfile: agora/websocket/Dockerfile
+    container_name: panel_websocket
+    restart: always
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:5050:5050"
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    environment:
+      - NODE_ENV=production
+      - CORS_ALLOWED_ORIGINS=${FRONTEND_PUBLIC_URL},${FRONTEND_MASTER_PUBLIC_URL},${API_PUBLIC_URL}
+      - VAULT_ADDR=${VAULT_ADDR}
+      - VAULT_ROLE_ID=${VAULT_ROLE_ID}
+      - VAULT_SECRET_ID=${VAULT_SECRET_ID}
+      - VAULT_WEBSOCKET_SECRETS_PATH=${VAULT_WEBSOCKET_SECRETS_PATH}
+      - VAULT_JWT_PUBLIC_KEY_PATH=${VAULT_JWT_PUBLIC_KEY_PATH}
+      # websocket es infraestructura compartida: verifica tokens de tenant Y
+      # de master (llaves RSA separadas), por eso necesita el AppRole de
+      # master también (solo lectura de su llave pública).
+      - MASTER_VAULT_ROLE_ID=${MASTER_VAULT_ROLE_ID}
+      - MASTER_VAULT_SECRET_ID=${MASTER_VAULT_SECRET_ID}
+      - MASTER_VAULT_JWT_PUBLIC_KEY_PATH=${MASTER_VAULT_JWT_PUBLIC_KEY_PATH}
+      # Snapshot de estado MQTT de FCA al conectar un socket (ver fcaStatusSnapshot.ts)
+      - NESTJS_INTERNAL_URL=http://backend:4001
+      - FCA_INTERNAL_TOKEN=${FCA_INTERNAL_TOKEN}
+      - WS_META_INBOX_DEBUG=${WS_META_INBOX_DEBUG:-false}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:5050/estado-bot >/dev/null || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  backend:
+    build:
+      context: ..
+      dockerfile: agora/api-backend-nest/Dockerfile.alpine
+    container_name: backend
+    restart: unless-stopped
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:4001:4001"
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    environment:
+      - NODE_ENV=production
+      - TENANT_ID=${TENANT_ID}
+      - DATABASE_URL=${API_DATABASE_URL}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - MEDIA_BASE_URL=${MEDIA_BASE_URL}
+      - CORS_ALLOWED_ORIGINS=${PANEL_WEBSOCKET_CORS_ORIGINS:-${FRONTEND_PUBLIC_URL}}
+      - PANEL_AUTH_COOKIE_DOMAIN=${PANEL_AUTH_COOKIE_DOMAIN:-}
+      - WS_SERVER=${WS_INTERNAL_URL}
+      - BOT_BASE_URL=${WA_INTERNAL_URL}
+      - BAILEYS_INTERNAL_TOKEN=${BAILEYS_INTERNAL_TOKEN}
+      - FCA_INTERNAL_TOKEN=${FCA_INTERNAL_TOKEN}
+      - SIMPLIFICA_SECRET_TOKEN=${SIMPLIFICA_SECRET_TOKEN:-}
+      - SIMPLIFICA_SECRET_TOKEN_NEXT=${SIMPLIFICA_SECRET_TOKEN_NEXT:-}
+      - SIMPLIFICA_WEBHOOK_HMAC_SECRET=${SIMPLIFICA_WEBHOOK_HMAC_SECRET:-}
+      - SIMPLIFICA_EVALUATION_RESULT_WEBHOOK_URL=${SIMPLIFICA_EVALUATION_RESULT_WEBHOOK_URL:-}
+      - SIMPLIFICA_MESSAGE_DELEGATION_WEBHOOK_URL=${SIMPLIFICA_MESSAGE_DELEGATION_WEBHOOK_URL:-}
+      - SIMPLIFICA_VAULT_INTEGRATION_PATH=${SIMPLIFICA_VAULT_INTEGRATION_PATH:-}
+      - FCA_CONFIG_ENCRYPTION_KEY=${FCA_CONFIG_ENCRYPTION_KEY}
+      - META_CONFIG_ENCRYPTION_KEY=${META_CONFIG_ENCRYPTION_KEY}
+      - FCA_BACKEND_URL=http://fb-backend:3001
+      - N8N_MSG_DELEGATION_WEBHOOK_URL=${N8N_INTERNAL_URL}/webhook/flujo-eventos
+      - RAG_SIGNAL_CLASSIFY_URL=${RAG_SIGNAL_CLASSIFY_URL}
+      - RAG_SIGNAL_CLASSIFY_TIMEOUT_MS=${RAG_SIGNAL_CLASSIFY_TIMEOUT_MS:-8000}
+      - WHISPER_TRANSCRIPTION_URL=${WHISPER_TRANSCRIPTION_URL:-http://whisper-api:9000/asr}
+      - TESSERACT_OCR_URL=${TESSERACT_OCR_URL:-http://tesseract-api:8884}
+      - MEDIA_TEXT_EXTRACTION_TIMEOUT_MS=${MEDIA_TEXT_EXTRACTION_TIMEOUT_MS:-30000}
+      - PRECHECK_URL=${PRECHECK_URL:-}
+      - PRECHECK_WEBHOOK_HMAC_SECRET=${PRECHECK_WEBHOOK_HMAC_SECRET:-}
+      - VAULT_ADDR=${VAULT_ADDR}
+      - VAULT_ROLE_ID=${VAULT_ROLE_ID}
+      - VAULT_SECRET_ID=${VAULT_SECRET_ID}
+      - VAULT_APP_SECRETS_PATH=${API_VAULT_APP_SECRETS_PATH}
+      - VAULT_JWT_PRIVATE_KEY_PATH=${VAULT_JWT_PRIVATE_KEY_PATH}
+      - VAULT_JWT_PUBLIC_KEY_PATH=${VAULT_JWT_PUBLIC_KEY_PATH}
+      - VAULT_SERVICE_KEYS_BASE_PATH=${VAULT_SERVICE_KEYS_BASE_PATH}
+      - GATEWAY_BASE_URL=${GATEWAY_BASE_URL:-https://gateway.example.com}
+      - MINIO_ENDPOINT=${MINIO_ENDPOINT}
+      - MINIO_PORT=${MINIO_PORT:-9000}
+      - MINIO_USE_SSL=${MINIO_USE_SSL:-false}
+      - MINIO_BUCKET=${MINIO_BUCKET:-agora-media}
+      - MINIO_ACCESS_KEY=${MINIO_ACCESS_KEY}
+      - MINIO_SECRET_KEY=${MINIO_SECRET_KEY}
+      - TENANT_SUPERADMIN_INVITATION_TOKEN=${TENANT_SUPERADMIN_INVITATION_TOKEN}
+      - OTEL_ENABLED=${OTEL_ENABLED:-false}
+      - OTEL_SERVICE_NAME=api-backend-nest
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318/v1/traces}
+      - SWAGGER_ENABLED=${SWAGGER_ENABLED:-false}
+      - WS_META_INBOX_DEBUG=${WS_META_INBOX_DEBUG:-false}
+      - MASTER_DATABASE_URL=${MASTER_DATABASE_URL}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:4001/ping/db >/dev/null || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 25s
+
+  backend-master:
+    build:
+      context: ..
+      dockerfile: agora/api-backend-nest/Dockerfile.alpine
+    container_name: backend_master
+    restart: unless-stopped
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:4002:4002"
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    env_file:
+      - ${MASTER_ENV_FILE:-../env/dev.local1.master.secrets.env}
+    environment:
+      - APP_ROLE=master
+      - NODE_ENV=production
+      - PORT=4002
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://localhost:4002/ping/db >/dev/null || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.118.0
+    container_name: otel-collector
+    restart: unless-stopped
+    volumes:
+      - ./config/otel-collector.yml:/etc/otel/config.yml
+    command: ["--config=/etc/otel/config.yml"]
+    environment:
+      - OTEL_SAMPLING_PERCENTAGE=${OTEL_SAMPLING_PERCENTAGE:-100}
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.76.0
+    container_name: jaeger
+    restart: unless-stopped
+    environment:
+      SPAN_STORAGE_TYPE: badger
+      # Dev: JAEGER_BADGER_EPHEMERAL=true (memoria, sin volumen)
+      # Prod: JAEGER_BADGER_EPHEMERAL=false (volumen persistente; ver runbook permisos)
+      BADGER_EPHEMERAL: "${JAEGER_BADGER_EPHEMERAL:-true}"
+      BADGER_DIRECTORY_VALUE: /badger/data
+      BADGER_DIRECTORY_KEY: /badger/key
+      BADGER_SPAN_STORE_TTL: "${JAEGER_SPAN_TTL:-168h}"
+    volumes:
+      - jaeger_badger:/badger
+    ports:
+      - "${JAEGER_BIND_IP:-127.0.0.1}:16686:16686" # UI — bind dedicado (Tailscale en prod, localhost por defecto)
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+
+  fb-go:
+    build:
+      context: ../fb-go
+      dockerfile: Dockerfile
+    container_name: fb-go
+    restart: unless-stopped
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    environment:
+      - PORT=3100
+      - NESTJS_INTERNAL_URL=http://backend:4001
+      - FCA_INTERNAL_TOKEN=${FCA_INTERNAL_TOKEN}
+    depends_on:
+      - backend
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "bash -ec 'exec 3<>/dev/tcp/127.0.0.1/3100; printf \"GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3; grep -q \"200 OK\" <&3'",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  fb-backend:
+    build:
+      context: ..
+      dockerfile: fb-backend/Dockerfile
+    container_name: fb-backend
+    restart: unless-stopped
+    ports:
+      - "${HOST_BIND_IP:-127.0.0.1}:3001:3001"
+    networks:
+      - npm_network
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    environment:
+      - PORT=3001
+      - NESTJS_INTERNAL_URL=http://backend:4001
+      - FCA_INTERNAL_TOKEN=${FCA_INTERNAL_TOKEN}
+      - GO_TRANSPORT_URL=http://fb-go:3100
+    depends_on:
+      - backend
+      - fb-go
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -qO- http://127.0.0.1:3001/health >/dev/null || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+networks:
+  npm_network:
+    external: true
+
+volumes:
+  jaeger_badger:

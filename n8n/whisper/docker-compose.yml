@@ -1,0 +1,34 @@
+services:
+  whisper-api:
+    image: onerahmet/openai-whisper-asr-webservice:v1.9.1
+    container_name: whisper-stt
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+      - label=type:container_t
+    expose:
+      - "9000"
+    environment:
+      - ASR_MODEL=base
+      - ASR_ENGINE=openai_whisper
+    networks:
+      - npm_network
+    volumes:
+      - ./models:/root/.cache/whisper:Z
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          memory: 2G
+
+networks:
+  npm_network:
+    external: true

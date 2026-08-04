@@ -1,0 +1,13 @@
+title = "Agora Platform — Gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Claves simuladas en archivos de test no son secretos reales; y falsos positivos de nombres de claves localStorage"
+paths = [
+    '''(?i)\.(spec|test)\.(ts|tsx|js|jsx)$''',
+]
+regexes = [
+    '''[a-z]+_col_visibility_v\d+''',
+]

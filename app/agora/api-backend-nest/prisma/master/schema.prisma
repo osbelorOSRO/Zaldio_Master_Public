@@ -1,0 +1,179 @@
+// Esquema Prisma dedicado a la BD de master (apix_master).
+// Completamente independiente del schema.prisma de tenant: master no
+// comparte tablas, cliente generado ni historial de migraciones con tenant.
+// Ver docs-internal/activos (plan de separación master/tenant, 2026-07-04).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["partialIndexes"]
+  output          = "../../src/generated/master-client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model usuarios {
+  id                     Int        @id @default(autoincrement())
+  username               String     @unique(map: "usuarios_username_uidx")
+  password               String
+  token_2fa              String
+  rol_id                 Int?
+  nombre                 String?
+  apellido               String?
+  run                    String?
+  telefono               String?
+  email                  String?
+  creado_en              DateTime?  @default(now()) @db.Timestamptz(6)
+  creado_por_id          Int?
+  actualizado_en         DateTime?  @db.Timestamptz(6)
+  actualizado_por_id     Int?
+  invitation_token       String?
+  invitation_expires_at  DateTime?  @db.Timestamptz(6)
+  invitation_attempts    Int        @default(0)
+  reset_token            String?
+  reset_token_expires    DateTime?  @db.Timestamptz(6)
+  mfa_bypass_token       String?
+  mfa_new_secret         String?
+  mfa_reset_expires      DateTime?  @db.Timestamptz(6)
+  login_attempts         Int        @default(0)
+  bloqueado              Boolean    @default(false)
+  bloqueado_en           DateTime?  @db.Timestamptz(6)
+  cancelado              Boolean    @default(false)
+  protegido              Boolean    @default(false)
+  photo_url              String?    @db.VarChar(500)
+
+  rol                    rol?       @relation("usuarios_rol", fields: [rol_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "usuarios_rol_id_fkey")
+  creado_por             usuarios?  @relation("usuarios_creado_por", fields: [creado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_usuario_creado_por")
+  usuarios_creados       usuarios[] @relation("usuarios_creado_por")
+  actualizado_por        usuarios?  @relation("usuarios_actualizado_por", fields: [actualizado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_usuario_actualizado_por")
+  usuarios_actualizados  usuarios[] @relation("usuarios_actualizado_por")
+  sesiones               sesion[]
+  roles_creados          rol[]      @relation("rol_creado_por")
+  roles_actualizados     rol[]      @relation("rol_actualizado_por")
+}
+
+model rol {
+  id                 Int           @id @default(autoincrement())
+  nombre             String        @unique(map: "rol_nombre_uidx")
+  creado_en          DateTime?     @default(now()) @db.Timestamptz(6)
+  creado_por_id      Int?
+  actualizado_en     DateTime?     @db.Timestamptz(6)
+  actualizado_por_id Int?
+
+  creado_por         usuarios?     @relation("rol_creado_por", fields: [creado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_rol_creado_por")
+  actualizado_por    usuarios?     @relation("rol_actualizado_por", fields: [actualizado_por_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_rol_actualizado_por")
+  usuarios           usuarios[]    @relation("usuarios_rol")
+  rol_permiso        rol_permiso[]
+}
+
+model permiso {
+  id          Int           @id @default(autoincrement())
+  nombre      String        @unique(map: "permiso_nombre_uidx")
+  rol_permiso rol_permiso[]
+}
+
+model rol_permiso {
+  rol_id     Int
+  permiso_id Int
+  rol        rol     @relation(fields: [rol_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  permiso    permiso @relation(fields: [permiso_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([rol_id, permiso_id])
+}
+
+model sesion {
+  id                Int       @id @default(autoincrement())
+  usuarioId         Int
+  ip                String
+  userAgent         String
+  horaLogin         DateTime  @db.Timestamp(3)
+  ultimaInteraccion DateTime  @db.Timestamp(3)
+  activo            Boolean
+  jti               String?   @unique(map: "sesion_jti_key") @db.VarChar(36)
+  jwt_expires_at    DateTime? @db.Timestamp(6)
+
+  usuarios          usuarios  @relation(fields: [usuarioId], references: [id], onDelete: Restrict, onUpdate: Cascade, map: "sesion_usuarioid_fkey")
+
+  @@index([usuarioId], map: "sesion_usuario_id_idx")
+}
+
+model tenant {
+  id                  String    @id @db.VarChar(30)
+  name                String    @db.VarChar(120)
+  subdomain           String    @unique(map: "tenant_subdomain_key") @db.VarChar(120)
+  status              String    @default("active") @db.VarChar(20)
+  db_mode             String    @default("internal") @db.VarChar(20)
+  operational_db_name String?   @db.VarChar(120)
+  operational_db_host String?   @db.VarChar(255)
+  backend_url         String?
+  notes               String?
+  archived_at         DateTime? @db.Timestamptz(6)
+  created_at          DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime  @default(now()) @db.Timestamptz(6)
+
+  tenant_runtime      tenant_runtime?
+  tenant_phone        tenant_phone[]
+  tenant_wa_session   tenant_wa_session[]
+
+  @@index([status], map: "tenant_status_idx")
+}
+
+model tenant_runtime {
+  tenant_id            String   @id @db.VarChar(30)
+  frontend_public_url  String?
+  websocket_public_url String?
+  wa_public_url        String?
+  created_at           DateTime @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime @default(now()) @db.Timestamptz(6)
+
+  tenant               tenant   @relation(fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "tenant_runtime_tenant_id_fkey")
+}
+
+model tenant_phone {
+  tenant_id  String   @db.VarChar(30)
+  phone_e164 String   @db.VarChar(20)
+  label      String?  @db.VarChar(120)
+  // session_id tiene además un índice único parcial (WHERE session_id IS NOT NULL)
+  // creado a mano en la migración 0_init — Prisma no modela partial indexes
+  // en el DSL, por eso no se declara @@unique aquí (mismo patrón que el
+  // resto del repo, ver prisma/migrations/0_init de tenant).
+  session_id String?  @db.VarChar(120)
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  updated_at DateTime @default(now()) @db.Timestamptz(6)
+
+  tenant     tenant   @relation(fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "tenant_phone_tenant_id_fkey")
+
+  @@id([tenant_id, phone_e164])
+}
+
+model tenant_wa_session {
+  tenant_id   String   @db.VarChar(30)
+  session_id  String   @id @db.VarChar(120)
+  auth_folder String
+  backend_url String?
+  started     Boolean  @default(false)
+  phase       String   @default("UNKNOWN") @db.VarChar(40)
+  is_default  Boolean  @default(false)
+  health      Json?
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @default(now()) @db.Timestamptz(6)
+
+  tenant      tenant   @relation(fields: [tenant_id], references: [id], onDelete: Restrict, onUpdate: NoAction, map: "tenant_wa_session_tenant_id_fkey")
+
+  @@index([tenant_id], map: "tenant_wa_session_tenant_idx")
+}
+
+model master_audit_log {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  occurred_at   DateTime @default(now()) @db.Timestamptz(6)
+  actor_user_id Int?
+  tenant_id     String?  @db.VarChar(30)
+  action        String   @db.VarChar(120)
+  entity_type   String   @db.VarChar(60)
+  entity_id     String?  @db.VarChar(120)
+  metadata      Json     @default("{}")
+
+  @@index([occurred_at(sort: Desc)], map: "master_audit_log_occurred_at_idx")
+  @@index([tenant_id, occurred_at(sort: Desc)], map: "master_audit_log_tenant_idx")
+}

@@ -1,0 +1,81 @@
+# Stage 1: Build contracts
+FROM node:26-alpine AS contracts-builder
+WORKDIR /build/contracts
+COPY contracts/package.json contracts/package-lock.json ./
+RUN npm ci
+COPY contracts/src ./src
+COPY contracts/tsconfig.json ./
+COPY contracts/websocket.js ./
+RUN npm run build
+
+# Stage 2: Build Nest
+# Mirror repo layout so ../../contracts resolves correctly from /build/agora/api-backend-nest
+FROM node:26-alpine AS builder
+
+RUN apk add --no-cache \
+    ffmpeg \
+    python3 \
+    make \
+    g++ \
+    openssl
+
+WORKDIR /build/contracts
+COPY --from=contracts-builder /build/contracts/package.json .
+COPY --from=contracts-builder /build/contracts/package-lock.json .
+COPY --from=contracts-builder /build/contracts/websocket.js .
+COPY --from=contracts-builder /build/contracts/dist ./dist
+RUN npm ci --omit=dev
+
+WORKDIR /build/agora/api-backend-nest
+COPY agora/api-backend-nest/package*.json ./
+COPY agora/api-backend-nest/prisma ./prisma/
+COPY agora/api-backend-nest/prisma.config.ts ./
+COPY agora/api-backend-nest/prisma.master.config.ts ./
+RUN npm install
+COPY agora/api-backend-nest/ .
+RUN DATABASE_URL=postgresql://user:pass@localhost:5432/db npx prisma generate
+RUN MASTER_DATABASE_URL=postgresql://user:pass@localhost:5432/db npx prisma generate --config prisma.master.config.ts
+RUN npm run build
+
+# Stage 3: Production
+FROM node:26-alpine
+
+RUN npm install -g npm@12.0.2 brace-expansion@5.0.9 && \
+    rm -rf /usr/local/lib/node_modules/npm/node_modules/brace-expansion && \
+    cp -R /usr/local/lib/node_modules/brace-expansion /usr/local/lib/node_modules/npm/node_modules/brace-expansion && \
+    npm cache clean --force
+RUN apk add --no-cache ffmpeg openssl
+
+WORKDIR /build/contracts
+COPY --from=contracts-builder /build/contracts/package.json .
+COPY --from=contracts-builder /build/contracts/package-lock.json .
+COPY --from=contracts-builder /build/contracts/websocket.js .
+COPY --from=contracts-builder /build/contracts/dist ./dist
+RUN npm ci --omit=dev
+
+WORKDIR /build/agora/api-backend-nest
+COPY agora/api-backend-nest/package*.json ./
+COPY agora/api-backend-nest/prisma ./prisma/
+COPY agora/api-backend-nest/prisma.config.ts ./
+COPY agora/api-backend-nest/prisma.master.config.ts ./
+RUN npm install --omit=dev
+RUN DATABASE_URL=postgresql://user:pass@localhost:5432/db npx prisma generate
+RUN MASTER_DATABASE_URL=postgresql://user:pass@localhost:5432/db npx prisma generate --config prisma.master.config.ts
+
+COPY --from=builder /build/agora/api-backend-nest/dist ./dist
+
+# nest build (tsc) no copia el cliente de Prisma de master generado en
+# src/generated/master-client hacia dist/ (no es código TS, tsc lo ignora).
+# El runtime compilado (dist/src/master/*.js) lo importa por ruta relativa
+# ("../generated/master-client"), así que hay que copiarlo a mano.
+RUN cp -r src/generated dist/src/generated
+
+RUN mkdir -p uploads config && \
+    chown -R node:node /build/agora/api-backend-nest
+
+COPY --chown=node:node agora/api-backend-nest/entrypoint.sh ./entrypoint.sh
+RUN chmod +x ./entrypoint.sh
+
+EXPOSE 4001
+USER node
+CMD ["./entrypoint.sh"]

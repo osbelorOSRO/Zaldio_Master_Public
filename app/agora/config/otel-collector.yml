@@ -1,0 +1,52 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  transform/sanitize_sensitive_trace_attrs:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          # Jaeger must not persist request URLs because they can contain phone
+          # numbers, thread IDs, query strings, or internal Vault paths.
+          - delete_key(attributes, "http.url")
+          - delete_key(attributes, "http.target")
+          - delete_key(attributes, "url.full")
+          # SQL text can expose schema internals and, depending on driver
+          # behavior, business data. Keep db.system/name/operation instead.
+          - delete_key(attributes, "db.statement")
+          - delete_key(attributes, "db.query.text")
+          # Defensive cleanup for any instrumentation that emits headers or
+          # sensitive names as span attributes.
+          - delete_matching_keys(attributes, "http\\.request\\.header\\..*")
+          - delete_matching_keys(attributes, "http\\.response\\.header\\..*")
+          - delete_matching_keys(attributes, "(?i).*(authorization|cookie|set-cookie|bearer|jwt|token|secret|password|passwd|api[_-]?key|x-internal-token|x-api-key).*")
+      - context: spanevent
+        statements:
+          - delete_matching_keys(attributes, "(?i).*(authorization|cookie|set-cookie|bearer|jwt|token|secret|password|passwd|api[_-]?key|x-internal-token|x-api-key).*")
+  batch:
+    timeout: 5s
+  probabilistic_sampler:
+    # Dev: OTEL_SAMPLING_PERCENTAGE=100 (en dev.local1.secrets.env)
+    # Prod: OTEL_SAMPLING_PERCENTAGE=20  (en prod.vps1.secrets.env)
+    # Docker Compose resuelve el default antes de pasar la var al contenedor
+    sampling_percentage: ${OTEL_SAMPLING_PERCENTAGE}
+
+exporters:
+  otlp:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  telemetry:
+    logs:
+      level: error
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/sanitize_sensitive_trace_attrs, probabilistic_sampler, batch]
+      exporters: [otlp]

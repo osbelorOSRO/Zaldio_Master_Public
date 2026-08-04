@@ -1,0 +1,134 @@
+# Secrets by profile (keep local only) — trailing * cubre backups .bak-*, .old, .tmp, etc.
+app/env/*.secrets.env*
+n8n/env/*.secrets.env*
+
+# N8N workflows (contienen configuración interna, gestionar fuera del repo)
+n8n/workflows/
+
+# Edge/túnel renderizado con infra real (IPs, dominios, UUID de túnel, rutas a claves)
+ops/generated/
+handoff-agora.md
+
+# Local runtime secrets/services
+app/agora/.env
+app/agora/frontend/.env
+app/agora/websocket/.env
+app/accesos/abackend/.env
+app/agora/api-backend-nest/.env
+app/wa-backend/.env
+
+# Local exports and backups
+*.secrets
+*.secret
+*.key
+*.pem
+*.crt
+*.pfx
+*.p12
+
+# TLS cert material / local cert exports
+Cloudfare Certs/
+nmp/letsencrypt/
+
+# Runtime auth/session material
+app/wa-backend/auth/*.json
+app/wa-backend/auth_info_baileys/
+redis/
+/minio/
+/simplifica/
+n8n/n8n-data/
+
+infraestructura/
+
+# DB exports / dumps / backups
+infraestructura/postgres-init/*.sql
+mongo/mongo-init/*.archive
+mongo/mongo-init/*.dump
+mongo/mongo-init/dump/
+ops/docs/*.sql
+ops/scripts/*.sql
+*.bak
+*.backup
+
+# Build/deps artifacts
+**/node_modules/
+**/dist/
+**/.cache/
+**/*.tsbuildinfo
+
+# Local CI/security scanner reports
+gitleaks-report.json
+semgrep-report.json
+trivy-report.json
+trivy-image-*.json
+.tmp-gitleaks-report.json
+
+# Compose por tenant — contienen DATABASE_URL con credenciales
+app/agora/docker-compose.tenant-*.yml
+
+# Local service runtime data/config that should not be in repo
+nmp/
+n8n/whisper/models/
+uploads/
+
+# Mongo seed/restore kept out of repo
+mongo/mongo-init/
+
+# Local
+n8n_v2_blueprint/
+ops/docs/DOC-PLAN-MITIGACION-SUPERFICIES-ATAQUE.md
+ops/docs/DOC-VAULT-POLICY-NEST-REFACTOR.md
+ops/scripts/restore-dropped-columns.sql
+ops/private/
+
+# Documentos internos (planificacion/diagnostico) — viven en docs-internal/
+# con su propio git local; nada de esto va al repo GitHub.
+docs-internal/
+# Entradas legacy por si reaparecen copias en docs/:
+docs/PLAN_OBSERVABILIDAD.md
+docs/Pruebas/
+docs/RESUMEN_TECNICO_ARQUITECTURA_Y_PLAN_PROFESIONALIZACION.md
+docs/PLAN-MULTITENANT.md
+docs/PROGRESO-MULTITENANT.md
+
+# Claude Code / agentes AI (configuración local, no versionar)
+.claude/
+.agents/
+CLAUDE.md
+AGENTS.md
+skills-lock.json
+.ipynb_checkpoints/
+coverage/
+app/agora/frontend/coverage/
+.codewhale/
+.deepseek/
+
+# Diagnóstico local
+hoja_de_ruta.md
+FCA_INTEGRATION.md
+README-OPERACION.md
+app/agora/api-backend-nest/README.md
+
+docs/CONTINUACION_SOCIAL_POSTINGS.md
+docs/DOC-PLAN-E2E-TESTS.md
+docs/PLAN_HOMOLOGACION_FRONTEND.md
+docs/assets/
+
+ops/RUNBOOKS.md
+ops/RELEASE-CHECKLIST.md
+ops/docs/DOC-BLUEPRINT-MONOREPO.md
+ops/docs/DOC-HOMOLOGACION-BAILEYS-META-INBOX.md
+ops/docs/DOC-MODELO-CONVERSACIONAL-COMUN.md
+ops/docs/DOC-MATRIZ-AMBIENTES.md
+ops/docs/DOC-SECRETS-MAP-VAULT.md
+ops/docs/DOC-SECRETS-ESTRATEGIA.md
+ops/docs/DOC-VAULT-POLICY-NEST-REFACTOR.md
+ops/docs/RUNBOOK-PRISMA-MIGRATIONS.md
+ops/docs/meta_inbox_contacts_common_fields.sql
+
+ops/docs/DOC-N8N-VAULT-APPROLE.md
+ops/docs/DOC-LOCAL-CLOUDFLARE-TUNNEL-NGINX.md
+scripts/seed-sales-data.sql
+
+# devteam local state (no versionar)
+.devteam/

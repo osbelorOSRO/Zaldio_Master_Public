@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-10T20:39:12.510Z",
+  "policy": "Known findings are baseline inventory, not permanent exceptions.",
+  "findings": [
+    {
+      "area": "AUTH",
+      "code": "panel-jwt-without-permission-guard",
+      "file": "src/meta-inbox/meta-inbox-panel.controller.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "AUTH-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "AUTH",
+      "code": "panel-jwt-without-permission-guard",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "AUTH-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "AUTH",
+      "code": "panel-jwt-without-permission-guard",
+      "file": "src/shortcut/shortcut.controller.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "AUTH-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "AUTH",
+      "code": "panel-jwt-without-permission-guard",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "AUTH-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "DB",
+      "code": "runtime-ddl-detected",
+      "file": "src/master/gateways/tenant-database-provisioning.gateway.ts",
+      "status": "known",
+      "reason": "Bootstrap de _prisma_migrations en una DB de tenant recien creada, antes de poder correr 'prisma migrate deploy' ahi. No reemplaza migraciones de una app existente (ver EXC-001 en ARCHITECTURE.md); DDL movido aca desde master-tenant-provisioning.service.ts el 2026-07-10 al extraer TenantDatabaseProvisioningGateway.",
+      "stage": "DB-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/actor/pipelines/msg-delegation.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/actor/pipelines/thread-msg-delegation.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/baileys/baileys-sender.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/fca/fca-sender.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/master/master-runtime-admin.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/master/master-tenant-users.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/meta-inbox/services/meta-graph-api.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "INT",
+      "code": "integration-auth-header",
+      "file": "src/websocket-notifier/websocket-notifier.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "INT-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "SVC",
+      "code": "large-service-review",
+      "file": "src/master/master-tenants.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "SVC-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "SVC",
+      "code": "large-service-review",
+      "file": "src/remunerations/remunerations.service.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "SVC-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "controller-spec-coverage-summary",
+      "file": "src",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "processor-without-spec",
+      "file": "src/actor/pipelines/changes.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "processor-without-spec",
+      "file": "src/actor/pipelines/messages.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "processor-without-spec",
+      "file": "src/actor/pipelines/msg-delegation.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "processor-without-spec",
+      "file": "src/actor/pipelines/thread-msg-delegation.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "processor-without-spec",
+      "file": "src/actor/transitions/actor-transitions.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "processor-without-spec",
+      "file": "src/meta-inbox/services/queue-sla.processor.ts",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    },
+    {
+      "area": "TEST",
+      "code": "service-spec-coverage-summary",
+      "file": "src",
+      "status": "known",
+      "reason": "Baseline inicial generado desde ARCHITECTURE.md; revisar por area antes de promover a fail.",
+      "stage": "TEST-baseline",
+      "owner": "backend-architecture"
+    }
+  ]
+}

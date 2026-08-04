@@ -1,0 +1,15 @@
+# Dependencias instaladas
+node_modules/
+
+# Builds compilados
+dist/
+build/
+
+# Coverage
+coverage/
+
+# Migraciones Prisma (SQL auto-generado por el ORM, no código de aplicación)
+app/agora/api-backend-nest/prisma/migrations/
+
+# Cliente Prisma generado
+app/agora/api-backend-nest/src/generated/

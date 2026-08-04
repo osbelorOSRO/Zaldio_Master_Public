@@ -1,0 +1,4483 @@
+{
+  "schemaVersion": 1,
+  "description": "Contrato versionado de rutas HTTP, consumidores y politica de cambio.",
+  "routes": [
+    {
+      "id": "src/accesos/access-auth/access-auth.controller.ts#AccessAuthController.login:POST",
+      "file": "src/accesos/access-auth/access-auth.controller.ts",
+      "controller": "AccessAuthController",
+      "method": "login",
+      "verb": "POST",
+      "path": "/api/auth/login",
+      "guards": [],
+      "consumer": "panel-tenant",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/accesos/access-auth/access-auth.controller.ts#AccessAuthController.registrarUsuario:POST",
+      "file": "src/accesos/access-auth/access-auth.controller.ts",
+      "controller": "AccessAuthController",
+      "method": "registrarUsuario",
+      "verb": "POST",
+      "path": "/api/auth/registrar-usuario",
+      "guards": [],
+      "consumer": "panel-tenant",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/accesos/access-auth/access-auth.controller.ts#AccessAuthController.resetPassword:POST",
+      "file": "src/accesos/access-auth/access-auth.controller.ts",
+      "controller": "AccessAuthController",
+      "method": "resetPassword",
+      "verb": "POST",
+      "path": "/api/auth/reset-password",
+      "guards": [],
+      "consumer": "panel-tenant",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/accesos/access-auth/access-auth.controller.ts#AccessAuthController.setup2FAConfirmar:POST",
+      "file": "src/accesos/access-auth/access-auth.controller.ts",
+      "controller": "AccessAuthController",
+      "method": "setup2FAConfirmar",
+      "verb": "POST",
+      "path": "/api/auth/setup-2fa/confirmar",
+      "guards": [],
+      "consumer": "panel-tenant",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/accesos/access-auth/access-auth.controller.ts#AccessAuthController.setup2FAInit:POST",
+      "file": "src/accesos/access-auth/access-auth.controller.ts",
+      "controller": "AccessAuthController",
+      "method": "setup2FAInit",
+      "verb": "POST",
+      "path": "/api/auth/setup-2fa/init",
+      "guards": [],
+      "consumer": "panel-tenant",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/accesos/permissions/permissions.controller.ts#PermissionsController.obtenerPermisos:GET",
+      "file": "src/accesos/permissions/permissions.controller.ts",
+      "controller": "PermissionsController",
+      "method": "obtenerPermisos",
+      "verb": "GET",
+      "path": "/api/permisos",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/reports/reports.controller.ts#ReportsController.analisisVentas:GET",
+      "file": "src/accesos/reports/reports.controller.ts",
+      "controller": "ReportsController",
+      "method": "analisisVentas",
+      "verb": "GET",
+      "path": "/api/reportes/analisis-ventas",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/reports/reports.controller.ts#ReportsController.catalogo:GET",
+      "file": "src/accesos/reports/reports.controller.ts",
+      "controller": "ReportsController",
+      "method": "catalogo",
+      "verb": "GET",
+      "path": "/api/reportes",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/reports/reports.controller.ts#ReportsController.clientesInfo:GET",
+      "file": "src/accesos/reports/reports.controller.ts",
+      "controller": "ReportsController",
+      "method": "clientesInfo",
+      "verb": "GET",
+      "path": "/api/reportes/clientes-info",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/reports/reports.controller.ts#ReportsController.preciosPlanes:GET",
+      "file": "src/accesos/reports/reports.controller.ts",
+      "controller": "ReportsController",
+      "method": "preciosPlanes",
+      "verb": "GET",
+      "path": "/api/reportes/precios-planes",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/reports/reports.controller.ts#ReportsController.procesos:GET",
+      "file": "src/accesos/reports/reports.controller.ts",
+      "controller": "ReportsController",
+      "method": "procesos",
+      "verb": "GET",
+      "path": "/api/reportes/procesos",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/roles/roles.controller.ts#RolesController.actualizarRol:PUT",
+      "file": "src/accesos/roles/roles.controller.ts",
+      "controller": "RolesController",
+      "method": "actualizarRol",
+      "verb": "PUT",
+      "path": "/api/roles/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/roles/roles.controller.ts#RolesController.crearRol:POST",
+      "file": "src/accesos/roles/roles.controller.ts",
+      "controller": "RolesController",
+      "method": "crearRol",
+      "verb": "POST",
+      "path": "/api/roles",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/roles/roles.controller.ts#RolesController.obtenerRoles:GET",
+      "file": "src/accesos/roles/roles.controller.ts",
+      "controller": "RolesController",
+      "method": "obtenerRoles",
+      "verb": "GET",
+      "path": "/api/roles",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/roles/roles.controller.ts#RolesController.obtenerRolPorId:GET",
+      "file": "src/accesos/roles/roles.controller.ts",
+      "controller": "RolesController",
+      "method": "obtenerRolPorId",
+      "verb": "GET",
+      "path": "/api/roles/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/sessions/sessions.controller.ts#SessionsController.cerrarSesionAdmin:DELETE",
+      "file": "src/accesos/sessions/sessions.controller.ts",
+      "controller": "SessionsController",
+      "method": "cerrarSesionAdmin",
+      "verb": "DELETE",
+      "path": "/api/auth/sesiones/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/sessions/sessions.controller.ts#SessionsController.listarTodasSesionesActivas:GET",
+      "file": "src/accesos/sessions/sessions.controller.ts",
+      "controller": "SessionsController",
+      "method": "listarTodasSesionesActivas",
+      "verb": "GET",
+      "path": "/api/auth/sesiones-activas-admin",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/sessions/sessions.controller.ts#SessionsController.logout:DELETE",
+      "file": "src/accesos/sessions/sessions.controller.ts",
+      "controller": "SessionsController",
+      "method": "logout",
+      "verb": "DELETE",
+      "path": "/api/auth/logout",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/sessions/sessions.controller.ts#SessionsController.me:GET",
+      "file": "src/accesos/sessions/sessions.controller.ts",
+      "controller": "SessionsController",
+      "method": "me",
+      "verb": "GET",
+      "path": "/api/auth/me",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/sessions/sessions.controller.ts#SessionsController.registrarSesion:POST",
+      "file": "src/accesos/sessions/sessions.controller.ts",
+      "controller": "SessionsController",
+      "method": "registrarSesion",
+      "verb": "POST",
+      "path": "/api/auth/registrar-sesion",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/sessions/sessions.controller.ts#SessionsController.sesionesActivas:GET",
+      "file": "src/accesos/sessions/sessions.controller.ts",
+      "controller": "SessionsController",
+      "method": "sesionesActivas",
+      "verb": "GET",
+      "path": "/api/auth/sesiones-activas",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.actualizar:PATCH",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "actualizar",
+      "verb": "PATCH",
+      "path": "/internal/master/usuarios/:id",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.desbloquear:POST",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "desbloquear",
+      "verb": "POST",
+      "path": "/internal/master/usuarios/:id/desbloquear",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.list:GET",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "list",
+      "verb": "GET",
+      "path": "/internal/master/usuarios",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.preregistrar:POST",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "preregistrar",
+      "verb": "POST",
+      "path": "/internal/master/usuarios",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.regenerarInvitacion:POST",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "regenerarInvitacion",
+      "verb": "POST",
+      "path": "/internal/master/usuarios/:id/regenerar-invitacion",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.reset2FA:POST",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "reset2FA",
+      "verb": "POST",
+      "path": "/internal/master/usuarios/:id/reset-2fa",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/internal-master-users.controller.ts#InternalMasterUsersController.resetPassword:POST",
+      "file": "src/accesos/users/internal-master-users.controller.ts",
+      "controller": "InternalMasterUsersController",
+      "method": "resetPassword",
+      "verb": "POST",
+      "path": "/internal/master/usuarios/:id/reset-password",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.actualizarPhoneAccess:PUT",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "actualizarPhoneAccess",
+      "verb": "PUT",
+      "path": "/api/auth/usuarios/:id/phone-access",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.actualizarUsuario:PATCH",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "actualizarUsuario",
+      "verb": "PATCH",
+      "path": "/api/auth/usuarios/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.adminResetPassword:POST",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "adminResetPassword",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/reset-password",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.cancelarPreregistro:DELETE",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "cancelarPreregistro",
+      "verb": "DELETE",
+      "path": "/api/auth/usuarios/:id/preregistro",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.desbloquear:POST",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "desbloquear",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/desbloquear",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.obtenerPhoneAccess:GET",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "obtenerPhoneAccess",
+      "verb": "GET",
+      "path": "/api/auth/usuarios/:id/phone-access",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.obtenerUsuarios:GET",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "obtenerUsuarios",
+      "verb": "GET",
+      "path": "/api/auth/usuarios",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.preregistrarUsuario:POST",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "preregistrarUsuario",
+      "verb": "POST",
+      "path": "/api/auth/preregistrar-usuario",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.regenerarInvitacion:POST",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "regenerarInvitacion",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/regenerar-invitacion",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/accesos/users/users.controller.ts#UsersController.reset2FA:POST",
+      "file": "src/accesos/users/users.controller.ts",
+      "controller": "UsersController",
+      "method": "reset2FA",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/reset-2fa",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/baileys/baileys-ingress.controller.ts#BaileysIngressController.receiveEvent:POST",
+      "file": "src/baileys/baileys-ingress.controller.ts",
+      "controller": "BaileysIngressController",
+      "method": "receiveEvent",
+      "verb": "POST",
+      "path": "/internal/baileys/events",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getAgentes:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getAgentes",
+      "verb": "GET",
+      "path": "/estadisticas/agentes",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getAnuncios:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getAnuncios",
+      "verb": "GET",
+      "path": "/estadisticas/anuncios",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getAvailability:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getAvailability",
+      "verb": "GET",
+      "path": "/estadisticas/disponibilidad",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getCanales:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getCanales",
+      "verb": "GET",
+      "path": "/estadisticas/canales",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getFunnel:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getFunnel",
+      "verb": "GET",
+      "path": "/estadisticas/funnel",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getLeads:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getLeads",
+      "verb": "GET",
+      "path": "/estadisticas/leads",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getSemanal:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getSemanal",
+      "verb": "GET",
+      "path": "/estadisticas/semanal",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/estadisticas/estadisticas.controller.ts#EstadisticasController.getVentas:GET",
+      "file": "src/estadisticas/estadisticas.controller.ts",
+      "controller": "EstadisticasController",
+      "method": "getVentas",
+      "verb": "GET",
+      "path": "/estadisticas/ventas",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.createSession:POST",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "createSession",
+      "verb": "POST",
+      "path": "/api/panel/facebook-settings/sessions",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.get:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "get",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.getMqttStatus:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "getMqttStatus",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings/mqtt-status",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.getSession:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "getSession",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings/sessions/:sessionKey",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.getSessionMqttStatus:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "getSessionMqttStatus",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings/sessions/:sessionKey/mqtt-status",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.listSessions:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "listSessions",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings/sessions",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.removeSession:DELETE",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "removeSession",
+      "verb": "DELETE",
+      "path": "/api/panel/facebook-settings/sessions/:sessionKey",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.reveal:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "reveal",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings/reveal/:field",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.revealSession:GET",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "revealSession",
+      "verb": "GET",
+      "path": "/api/panel/facebook-settings/sessions/:sessionKey/reveal/:field",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.update:PATCH",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/api/panel/facebook-settings",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca-config/fca-config.controller.ts#FcaConfigController.updateSession:PATCH",
+      "file": "src/fca-config/fca-config.controller.ts",
+      "controller": "FcaConfigController",
+      "method": "updateSession",
+      "verb": "PATCH",
+      "path": "/api/panel/facebook-settings/sessions/:sessionKey",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/fca/fca-config-internal.controller.ts#FcaConfigInternalController.getConfig:GET",
+      "file": "src/fca/fca-config-internal.controller.ts",
+      "controller": "FcaConfigInternalController",
+      "method": "getConfig",
+      "verb": "GET",
+      "path": "/internal/fca/config",
+      "guards": [
+        "FcaInternalTokenGuard"
+      ],
+      "consumer": "internal-fca",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/fca/fca-config-internal.controller.ts#FcaConfigInternalController.getMqttStatuses:GET",
+      "file": "src/fca/fca-config-internal.controller.ts",
+      "controller": "FcaConfigInternalController",
+      "method": "getMqttStatuses",
+      "verb": "GET",
+      "path": "/internal/fca/mqtt-statuses",
+      "guards": [
+        "FcaInternalTokenGuard"
+      ],
+      "consumer": "internal-fca",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/fca/fca-config-internal.controller.ts#FcaConfigInternalController.getSessions:GET",
+      "file": "src/fca/fca-config-internal.controller.ts",
+      "controller": "FcaConfigInternalController",
+      "method": "getSessions",
+      "verb": "GET",
+      "path": "/internal/fca/sessions",
+      "guards": [
+        "FcaInternalTokenGuard"
+      ],
+      "consumer": "internal-fca",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/fca/fca-config-internal.controller.ts#FcaConfigInternalController.updateStatus:POST",
+      "file": "src/fca/fca-config-internal.controller.ts",
+      "controller": "FcaConfigInternalController",
+      "method": "updateStatus",
+      "verb": "POST",
+      "path": "/internal/fca/status",
+      "guards": [
+        "FcaInternalTokenGuard"
+      ],
+      "consumer": "internal-fca",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/fca/fca-ingress.controller.ts#FcaIngressController.receiveEvent:POST",
+      "file": "src/fca/fca-ingress.controller.ts",
+      "controller": "FcaIngressController",
+      "method": "receiveEvent",
+      "verb": "POST",
+      "path": "/internal/fca/events",
+      "guards": [
+        "FcaInternalTokenGuard"
+      ],
+      "consumer": "internal-fca",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/health/health.controller.ts#HealthController.check:GET",
+      "file": "src/health/health.controller.ts",
+      "controller": "HealthController",
+      "method": "check",
+      "verb": "GET",
+      "path": "/ping/db",
+      "guards": [],
+      "consumer": "infra",
+      "policy": "frozen-coordinated",
+      "owner": "platform"
+    },
+    {
+      "id": "src/health/health.controller.ts#HealthController.getPing:GET",
+      "file": "src/health/health.controller.ts",
+      "controller": "HealthController",
+      "method": "getPing",
+      "verb": "GET",
+      "path": "/ping",
+      "guards": [],
+      "consumer": "infra",
+      "policy": "frozen-coordinated",
+      "owner": "platform"
+    },
+    {
+      "id": "src/integration-config/integration-config.controller.ts#IntegrationConfigController.getOne:GET",
+      "file": "src/integration-config/integration-config.controller.ts",
+      "controller": "IntegrationConfigController",
+      "method": "getOne",
+      "verb": "GET",
+      "path": "/api/panel/integration-config/:type",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/integration-config/integration-config.controller.ts#IntegrationConfigController.listAll:GET",
+      "file": "src/integration-config/integration-config.controller.ts",
+      "controller": "IntegrationConfigController",
+      "method": "listAll",
+      "verb": "GET",
+      "path": "/api/panel/integration-config",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/integration-config/integration-config.controller.ts#IntegrationConfigController.update:PATCH",
+      "file": "src/integration-config/integration-config.controller.ts",
+      "controller": "IntegrationConfigController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/api/panel/integration-config/:type",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-access-auth.controller.ts#MasterAccessAuthController.login:POST",
+      "file": "src/master/master-access-auth.controller.ts",
+      "controller": "MasterAccessAuthController",
+      "method": "login",
+      "verb": "POST",
+      "path": "/api/auth/login",
+      "guards": [],
+      "consumer": "panel-master",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Master authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/master/master-access-auth.controller.ts#MasterAccessAuthController.registrarUsuario:POST",
+      "file": "src/master/master-access-auth.controller.ts",
+      "controller": "MasterAccessAuthController",
+      "method": "registrarUsuario",
+      "verb": "POST",
+      "path": "/api/auth/registrar-usuario",
+      "guards": [],
+      "consumer": "panel-master",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Master authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/master/master-access-auth.controller.ts#MasterAccessAuthController.resetPassword:POST",
+      "file": "src/master/master-access-auth.controller.ts",
+      "controller": "MasterAccessAuthController",
+      "method": "resetPassword",
+      "verb": "POST",
+      "path": "/api/auth/reset-password",
+      "guards": [],
+      "consumer": "panel-master",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Master authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/master/master-access-auth.controller.ts#MasterAccessAuthController.setup2FAConfirmar:POST",
+      "file": "src/master/master-access-auth.controller.ts",
+      "controller": "MasterAccessAuthController",
+      "method": "setup2FAConfirmar",
+      "verb": "POST",
+      "path": "/api/auth/setup-2fa/confirmar",
+      "guards": [],
+      "consumer": "panel-master",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Master authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/master/master-access-auth.controller.ts#MasterAccessAuthController.setup2FAInit:POST",
+      "file": "src/master/master-access-auth.controller.ts",
+      "controller": "MasterAccessAuthController",
+      "method": "setup2FAInit",
+      "verb": "POST",
+      "path": "/api/auth/setup-2fa/init",
+      "guards": [],
+      "consumer": "panel-master",
+      "policy": "public-exception",
+      "owner": "backend-panel",
+      "publicException": "Master authentication bootstrap endpoint."
+    },
+    {
+      "id": "src/master/master-health.controller.ts#MasterHealthController.ping:GET",
+      "file": "src/master/master-health.controller.ts",
+      "controller": "MasterHealthController",
+      "method": "ping",
+      "verb": "GET",
+      "path": "/ping",
+      "guards": [],
+      "consumer": "infra",
+      "policy": "frozen-coordinated",
+      "owner": "platform"
+    },
+    {
+      "id": "src/master/master-health.controller.ts#MasterHealthController.pingDb:GET",
+      "file": "src/master/master-health.controller.ts",
+      "controller": "MasterHealthController",
+      "method": "pingDb",
+      "verb": "GET",
+      "path": "/ping/db",
+      "guards": [],
+      "consumer": "infra",
+      "policy": "frozen-coordinated",
+      "owner": "platform"
+    },
+    {
+      "id": "src/master/master-roles.controller.ts#MasterRolesController.actualizarRol:PUT",
+      "file": "src/master/master-roles.controller.ts",
+      "controller": "MasterRolesController",
+      "method": "actualizarRol",
+      "verb": "PUT",
+      "path": "/api/roles/:id",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-roles.controller.ts#MasterRolesController.crearRol:POST",
+      "file": "src/master/master-roles.controller.ts",
+      "controller": "MasterRolesController",
+      "method": "crearRol",
+      "verb": "POST",
+      "path": "/api/roles",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-roles.controller.ts#MasterRolesController.obtenerRoles:GET",
+      "file": "src/master/master-roles.controller.ts",
+      "controller": "MasterRolesController",
+      "method": "obtenerRoles",
+      "verb": "GET",
+      "path": "/api/roles",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-roles.controller.ts#MasterRolesController.obtenerRolPorId:GET",
+      "file": "src/master/master-roles.controller.ts",
+      "controller": "MasterRolesController",
+      "method": "obtenerRolPorId",
+      "verb": "GET",
+      "path": "/api/roles/:id",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-sessions.controller.ts#MasterSessionsController.cerrarSesionAdmin:DELETE",
+      "file": "src/master/master-sessions.controller.ts",
+      "controller": "MasterSessionsController",
+      "method": "cerrarSesionAdmin",
+      "verb": "DELETE",
+      "path": "/api/auth/sesiones/:id",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-sessions.controller.ts#MasterSessionsController.listarTodasSesionesActivas:GET",
+      "file": "src/master/master-sessions.controller.ts",
+      "controller": "MasterSessionsController",
+      "method": "listarTodasSesionesActivas",
+      "verb": "GET",
+      "path": "/api/auth/sesiones-activas-admin",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-sessions.controller.ts#MasterSessionsController.logout:DELETE",
+      "file": "src/master/master-sessions.controller.ts",
+      "controller": "MasterSessionsController",
+      "method": "logout",
+      "verb": "DELETE",
+      "path": "/api/auth/logout",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-sessions.controller.ts#MasterSessionsController.me:GET",
+      "file": "src/master/master-sessions.controller.ts",
+      "controller": "MasterSessionsController",
+      "method": "me",
+      "verb": "GET",
+      "path": "/api/auth/me",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-sessions.controller.ts#MasterSessionsController.registrarSesion:POST",
+      "file": "src/master/master-sessions.controller.ts",
+      "controller": "MasterSessionsController",
+      "method": "registrarSesion",
+      "verb": "POST",
+      "path": "/api/auth/registrar-sesion",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-sessions.controller.ts#MasterSessionsController.sesionesActivas:GET",
+      "file": "src/master/master-sessions.controller.ts",
+      "controller": "MasterSessionsController",
+      "method": "sesionesActivas",
+      "verb": "GET",
+      "path": "/api/auth/sesiones-activas",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.actualizarUsuario:PATCH",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "actualizarUsuario",
+      "verb": "PATCH",
+      "path": "/api/master/tenants/:id/usuarios/:uid",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.archive:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "archive",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/archive",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.create:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "create",
+      "verb": "POST",
+      "path": "/api/master/tenants",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.createSession:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "createSession",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/sessions",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.deleteSession:DELETE",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "deleteSession",
+      "verb": "DELETE",
+      "path": "/api/master/tenants/:id/sessions/:sessionId",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.desbloquear:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "desbloquear",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/usuarios/:uid/desbloquear",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.getById:GET",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "getById",
+      "verb": "GET",
+      "path": "/api/master/tenants/:id",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.list:GET",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "list",
+      "verb": "GET",
+      "path": "/api/master/tenants",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.listUsuarios:GET",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "listUsuarios",
+      "verb": "GET",
+      "path": "/api/master/tenants/:id/usuarios",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.logoutSession:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "logoutSession",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/sessions/:sessionId/logout",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.phones:GET",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "phones",
+      "verb": "GET",
+      "path": "/api/master/tenants/:id/phones",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.preregistrarUsuario:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "preregistrarUsuario",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/usuarios",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.reactivate:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "reactivate",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/reactivate",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.regenerarInvitacion:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "regenerarInvitacion",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/usuarios/:uid/regenerar-invitacion",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.registerExternal:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "registerExternal",
+      "verb": "POST",
+      "path": "/api/master/tenants/external-db",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.replacePhones:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "replacePhones",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/phones",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.reset2FA:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "reset2FA",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/usuarios/:uid/reset-2fa",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.resetPassword:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "resetPassword",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/usuarios/:uid/reset-password",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.restartSession:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "restartSession",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/sessions/:sessionId/restart",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.sessions:GET",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "sessions",
+      "verb": "GET",
+      "path": "/api/master/tenants/:id/sessions",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.startSession:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "startSession",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/sessions/:sessionId/start",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.status:GET",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "status",
+      "verb": "GET",
+      "path": "/api/master/tenants/:id/status",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.suspend:POST",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "suspend",
+      "verb": "POST",
+      "path": "/api/master/tenants/:id/suspend",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-tenants.controller.ts#MasterTenantsController.update:PATCH",
+      "file": "src/master/master-tenants.controller.ts",
+      "controller": "MasterTenantsController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/api/master/tenants/:id",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-user-profile.controller.ts#MasterUserProfileController.getPhoto:GET",
+      "file": "src/master/master-user-profile.controller.ts",
+      "controller": "MasterUserProfileController",
+      "method": "getPhoto",
+      "verb": "GET",
+      "path": "/api/panel/profile/photo",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-user-profile.controller.ts#MasterUserProfileController.removePhoto:DELETE",
+      "file": "src/master/master-user-profile.controller.ts",
+      "controller": "MasterUserProfileController",
+      "method": "removePhoto",
+      "verb": "DELETE",
+      "path": "/api/panel/profile/photo",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-user-profile.controller.ts#MasterUserProfileController.uploadPhoto:POST",
+      "file": "src/master/master-user-profile.controller.ts",
+      "controller": "MasterUserProfileController",
+      "method": "uploadPhoto",
+      "verb": "POST",
+      "path": "/api/panel/profile/photo",
+      "guards": [
+        "MasterPanelJwtAuthGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.actualizarUsuario:PATCH",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "actualizarUsuario",
+      "verb": "PATCH",
+      "path": "/api/auth/usuarios/:id",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.adminResetPassword:POST",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "adminResetPassword",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/reset-password",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.cancelarPreregistro:DELETE",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "cancelarPreregistro",
+      "verb": "DELETE",
+      "path": "/api/auth/usuarios/:id/preregistro",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.desbloquear:POST",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "desbloquear",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/desbloquear",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.obtenerUsuarios:GET",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "obtenerUsuarios",
+      "verb": "GET",
+      "path": "/api/auth/usuarios",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.preregistrarUsuario:POST",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "preregistrarUsuario",
+      "verb": "POST",
+      "path": "/api/auth/preregistrar-usuario",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.regenerarInvitacion:POST",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "regenerarInvitacion",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/regenerar-invitacion",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/master/master-users.controller.ts#MasterUsersController.reset2FA:POST",
+      "file": "src/master/master-users.controller.ts",
+      "controller": "MasterUsersController",
+      "method": "reset2FA",
+      "verb": "POST",
+      "path": "/api/auth/usuarios/:id/reset-2fa",
+      "guards": [
+        "MasterPanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-master",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/media/media.controller.ts#MediaController.eliminarGaleria:DELETE",
+      "file": "src/media/media.controller.ts",
+      "controller": "MediaController",
+      "method": "eliminarGaleria",
+      "verb": "DELETE",
+      "path": "/media/galeria-ofertas/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/media/media.controller.ts#MediaController.guardarArchivo:POST",
+      "file": "src/media/media.controller.ts",
+      "controller": "MediaController",
+      "method": "guardarArchivo",
+      "verb": "POST",
+      "path": "/media/guardar",
+      "guards": [
+        "BaileysInternalTokenGuard"
+      ],
+      "consumer": "internal-baileys",
+      "policy": "coordinated-rollout",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/media/media.controller.ts#MediaController.listarGaleria:GET",
+      "file": "src/media/media.controller.ts",
+      "controller": "MediaController",
+      "method": "listarGaleria",
+      "verb": "GET",
+      "path": "/media/galeria-ofertas",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/media/media.controller.ts#MediaController.subirGaleria:POST",
+      "file": "src/media/media.controller.ts",
+      "controller": "MediaController",
+      "method": "subirGaleria",
+      "verb": "POST",
+      "path": "/media/galeria-ofertas",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/media/media.controller.ts#MediaController.uploadTts:POST",
+      "file": "src/media/media.controller.ts",
+      "controller": "MediaController",
+      "method": "uploadTts",
+      "verb": "POST",
+      "path": "/media/upload-tts",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/media/stickers.controller.ts#StickersController.listar:GET",
+      "file": "src/media/stickers.controller.ts",
+      "controller": "StickersController",
+      "method": "listar",
+      "verb": "GET",
+      "path": "/stickers",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-config/meta-config.controller.ts#MetaConfigController.get:GET",
+      "file": "src/meta-config/meta-config.controller.ts",
+      "controller": "MetaConfigController",
+      "method": "get",
+      "verb": "GET",
+      "path": "/api/panel/meta-settings",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-config/meta-config.controller.ts#MetaConfigController.reveal:GET",
+      "file": "src/meta-config/meta-config.controller.ts",
+      "controller": "MetaConfigController",
+      "method": "reveal",
+      "verb": "GET",
+      "path": "/api/panel/meta-settings/reveal/:field",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-config/meta-config.controller.ts#MetaConfigController.update:PATCH",
+      "file": "src/meta-config/meta-config.controller.ts",
+      "controller": "MetaConfigController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/api/panel/meta-settings",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.buildRagTurnRequest:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "buildRagTurnRequest",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/rag-turn-request",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.claimTurnRun:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "claimTurnRun",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/turn-runs/claim",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.createCommercialCheck:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "createCommercialCheck",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/commercial-checks",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.createOfferEvent:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "createOfferEvent",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/offer-events",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n-rag",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.ensureCommercialChecksAndBuildRagTurnRequest:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "ensureCommercialChecksAndBuildRagTurnRequest",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/rag-turn-request/ensure-commercial-checks",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.ensureTurnContext:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "ensureTurnContext",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/turn-contexts/ensure",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.getOfferContext:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "getOfferContext",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/offer-events/context",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n-rag",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.getOfferEvent:GET",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "getOfferEvent",
+      "verb": "GET",
+      "path": "/meta-inbox/n8n/offer-events/:id",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n-rag",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.getStageTemplatePaths:GET",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "getStageTemplatePaths",
+      "verb": "GET",
+      "path": "/meta-inbox/n8n/stage-templates/:stageActual",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.getThreadAssignmentSettingsSnapshot:GET",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "getThreadAssignmentSettingsSnapshot",
+      "verb": "GET",
+      "path": "/meta-inbox/n8n/thread-assignment",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.listMessages:GET",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "listMessages",
+      "verb": "GET",
+      "path": "/meta-inbox/n8n/:sessionId/messages",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.listOfferEvents:GET",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "listOfferEvents",
+      "verb": "GET",
+      "path": "/meta-inbox/n8n/offer-events",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n-rag",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.patchLeadAnalysis:PATCH",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "patchLeadAnalysis",
+      "verb": "PATCH",
+      "path": "/meta-inbox/n8n/lead-analysis/:sessionId",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.persistCommandResults:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "persistCommandResults",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/command-results",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.persistEffectResult:PUT",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "persistEffectResult",
+      "verb": "PUT",
+      "path": "/meta-inbox/n8n/turn-runs/:turnId/effects/:effectId",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.persistExecutionStepResults:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "persistExecutionStepResults",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/execution-step-results",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.persistRagTurnResponse:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "persistRagTurnResponse",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/rag-turn-response",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.persistTurnResolution:PUT",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "persistTurnResolution",
+      "verb": "PUT",
+      "path": "/meta-inbox/n8n/turn-runs/:turnId/resolution",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.resolveThread:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "resolveThread",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/resolve-thread",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.sendThreadMessage:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "sendThreadMessage",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/send-thread-message",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.transitionStage:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "transitionStage",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/stage-transitions",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.updateCommercialCheck:PATCH",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "updateCommercialCheck",
+      "verb": "PATCH",
+      "path": "/meta-inbox/n8n/commercial-checks/:commercialCheckId",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.updateContact:PATCH",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "updateContact",
+      "verb": "PATCH",
+      "path": "/meta-inbox/n8n/contact",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.updateOfferEvent:PATCH",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "updateOfferEvent",
+      "verb": "PATCH",
+      "path": "/meta-inbox/n8n/offer-events/:id",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n-rag",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.updateThreadControl:PATCH",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "updateThreadControl",
+      "verb": "PATCH",
+      "path": "/meta-inbox/n8n/thread-control",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-n8n.controller.ts#MetaInboxN8nController.upsertLeadAnalysis:POST",
+      "file": "src/meta-inbox/meta-inbox-n8n.controller.ts",
+      "controller": "MetaInboxN8nController",
+      "method": "upsertLeadAnalysis",
+      "verb": "POST",
+      "path": "/meta-inbox/n8n/lead-analysis",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-panel.controller.ts#MetaInboxPanelController.getLeads:GET",
+      "file": "src/meta-inbox/meta-inbox-panel.controller.ts",
+      "controller": "MetaInboxPanelController",
+      "method": "getLeads",
+      "verb": "GET",
+      "path": "/api/panel/leads",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox-panel.controller.ts#MetaInboxPanelController.getPipeline:GET",
+      "file": "src/meta-inbox/meta-inbox-panel.controller.ts",
+      "controller": "MetaInboxPanelController",
+      "method": "getPipeline",
+      "verb": "GET",
+      "path": "/api/panel/pipeline",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.assignThread:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "assignThread",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/assign",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.claimThread:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "claimThread",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/claim",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.createLeadCatalogOption:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "createLeadCatalogOption",
+      "verb": "POST",
+      "path": "/api/panel/threads/lead-catalog",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.createWhatsappContact:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "createWhatsappContact",
+      "verb": "POST",
+      "path": "/api/panel/threads/contacts/whatsapp",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.ensureWhatsappThread:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "ensureWhatsappThread",
+      "verb": "POST",
+      "path": "/api/panel/threads/contacts/whatsapp/thread",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.getQueueSupervision:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "getQueueSupervision",
+      "verb": "GET",
+      "path": "/api/panel/threads/supervision/queue",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.getSalesAnalysis:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "getSalesAnalysis",
+      "verb": "GET",
+      "path": "/api/panel/threads/:sessionId/sales-analysis",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.getStageTemplatePaths:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "getStageTemplatePaths",
+      "verb": "GET",
+      "path": "/api/panel/threads/stage-templates/:stageActual",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.getThreadAssignmentSettingsSnapshot:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "getThreadAssignmentSettingsSnapshot",
+      "verb": "GET",
+      "path": "/api/panel/threads/thread-assignment",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listAssignmentCandidates:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listAssignmentCandidates",
+      "verb": "GET",
+      "path": "/api/panel/threads/:sessionId/assignment-candidates",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listContacts:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listContacts",
+      "verb": "GET",
+      "path": "/api/panel/threads/contacts",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listFcaMarketplaceLeadStats:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listFcaMarketplaceLeadStats",
+      "verb": "GET",
+      "path": "/api/panel/threads/fca/marketplace-leads/stats",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listLeadCatalog:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listLeadCatalog",
+      "verb": "GET",
+      "path": "/api/panel/threads/lead-catalog",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listMessages:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listMessages",
+      "verb": "GET",
+      "path": "/api/panel/threads/:sessionId/messages",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listThreads:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listThreads",
+      "verb": "GET",
+      "path": "/api/panel/threads",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.listWhatsappAdLeadStats:GET",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "listWhatsappAdLeadStats",
+      "verb": "GET",
+      "path": "/api/panel/threads/whatsapp/ad-leads/stats",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.releaseThread:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "releaseThread",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/release",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.reopenThread:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "reopenThread",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/reopen",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.resolveWhatsappIdentity:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "resolveWhatsappIdentity",
+      "verb": "POST",
+      "path": "/api/panel/threads/whatsapp/identity/resolve",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.sendMedia:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "sendMedia",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/send-media",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.sendSticker:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "sendSticker",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/send-sticker",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.sendText:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "sendText",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/send-text",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.sendThreadMessage:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "sendThreadMessage",
+      "verb": "POST",
+      "path": "/api/panel/threads/:sessionId/send-message",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.updateContact:PATCH",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "updateContact",
+      "verb": "PATCH",
+      "path": "/api/panel/threads/:sessionId/contact",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.updateLeadCatalogOption:PATCH",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "updateLeadCatalogOption",
+      "verb": "PATCH",
+      "path": "/api/panel/threads/lead-catalog/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.updateThreadControl:PATCH",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "updateThreadControl",
+      "verb": "PATCH",
+      "path": "/api/panel/threads/:sessionId/control",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.updateWhatsappBlockStatus:POST",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "updateWhatsappBlockStatus",
+      "verb": "POST",
+      "path": "/api/panel/threads/whatsapp/block-status",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/meta-inbox/meta-inbox.controller.ts#MetaInboxController.upsertSalesAnalysis:PUT",
+      "file": "src/meta-inbox/meta-inbox.controller.ts",
+      "controller": "MetaInboxController",
+      "method": "upsertSalesAnalysis",
+      "verb": "PUT",
+      "path": "/api/panel/threads/:sessionId/sales-analysis",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/offers/offers.controller.ts#OffersController.create:POST",
+      "file": "src/offers/offers.controller.ts",
+      "controller": "OffersController",
+      "method": "create",
+      "verb": "POST",
+      "path": "/api/panel/offers",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/offers/offers.controller.ts#OffersController.findAll:GET",
+      "file": "src/offers/offers.controller.ts",
+      "controller": "OffersController",
+      "method": "findAll",
+      "verb": "GET",
+      "path": "/api/panel/offers",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/offers/offers.controller.ts#OffersController.findOne:GET",
+      "file": "src/offers/offers.controller.ts",
+      "controller": "OffersController",
+      "method": "findOne",
+      "verb": "GET",
+      "path": "/api/panel/offers/:codigo",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/offers/offers.controller.ts#OffersController.remove:DELETE",
+      "file": "src/offers/offers.controller.ts",
+      "controller": "OffersController",
+      "method": "remove",
+      "verb": "DELETE",
+      "path": "/api/panel/offers/:codigo",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/offers/offers.controller.ts#OffersController.update:PATCH",
+      "file": "src/offers/offers.controller.ts",
+      "controller": "OffersController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/api/panel/offers/:codigo",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.addPrevisionesHistoryEntry:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "addPrevisionesHistoryEntry",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/employees/:userId/previsiones-history",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.addSalaryHistoryEntry:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "addSalaryHistoryEntry",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/employees/:userId/salary-history",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.annulCommissionPackage:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "annulCommissionPackage",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/commission-packages/:id/annul",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.annulPayrollRun:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "annulPayrollRun",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/payroll-runs/:id/annul",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.annulVacationPeriod:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "annulVacationPeriod",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/vacations/:id/annul",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.annulVacationRequest:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "annulVacationRequest",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/employees/vacation-requests/:id/annul",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.applyLegalDeductions:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "applyLegalDeductions",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/payroll-runs/:id/apply-legal-deductions",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.applyVacationBonus:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "applyVacationBonus",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/payroll-runs/:id/apply-vacation-bonus",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.approveCommissionPackage:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "approveCommissionPackage",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/commission-packages/:id/approve",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.approvePayrollRun:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "approvePayrollRun",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/payroll-runs/:id/approve",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.createLegalDeductionRule:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "createLegalDeductionRule",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/legal-deduction-rules",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.createPointTier:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "createPointTier",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/point-tiers",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.createVacationLegalPeriod:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "createVacationLegalPeriod",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/employees/:userId/vacation-periods",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.createVacationPeriod:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "createVacationPeriod",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/vacations",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.createVacationRequest:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "createVacationRequest",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/employees/:userId/vacation-requests",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.deleteEmployeeProfile:DELETE",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "deleteEmployeeProfile",
+      "verb": "DELETE",
+      "path": "/api/panel/remunerations/employees/:userId",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.deleteLegalDeductionRule:DELETE",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "deleteLegalDeductionRule",
+      "verb": "DELETE",
+      "path": "/api/panel/remunerations/legal-deduction-rules/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.deletePointTier:DELETE",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "deletePointTier",
+      "verb": "DELETE",
+      "path": "/api/panel/remunerations/point-tiers/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.deletePrevisionesHistoryEntry:DELETE",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "deletePrevisionesHistoryEntry",
+      "verb": "DELETE",
+      "path": "/api/panel/remunerations/employees/previsiones-history/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.deleteSalaryHistoryEntry:DELETE",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "deleteSalaryHistoryEntry",
+      "verb": "DELETE",
+      "path": "/api/panel/remunerations/employees/salary-history/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.deleteVacationLegalPeriod:DELETE",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "deleteVacationLegalPeriod",
+      "verb": "DELETE",
+      "path": "/api/panel/remunerations/employees/vacation-periods/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.generateCommissionPackage:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "generateCommissionPackage",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/commission-packages/generate",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.generatePayrollRun:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "generatePayrollRun",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/payroll-runs/generate",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.getMonthlyCalendarSummary:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "getMonthlyCalendarSummary",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/calendar-summary",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.getPrevisionesHistory:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "getPrevisionesHistory",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/employees/:userId/previsiones-history",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.getSalaryHistory:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "getSalaryHistory",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/employees/:userId/salary-history",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.getVacationLegalPeriods:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "getVacationLegalPeriods",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/employees/:userId/vacation-periods",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.importHolidaysCsv:POST",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "importHolidaysCsv",
+      "verb": "POST",
+      "path": "/api/panel/remunerations/holidays/import-csv",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listCommissionPackages:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listCommissionPackages",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/commission-packages",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listEmployeeProfiles:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listEmployeeProfiles",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/employees",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listHolidays:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listHolidays",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/holidays",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listLegalDeductionRules:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listLegalDeductionRules",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/legal-deduction-rules",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listPayrollRuns:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listPayrollRuns",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/payroll-runs",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listPointTiers:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listPointTiers",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/point-tiers",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.listVacationPeriods:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "listVacationPeriods",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/vacations",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.previewCommercialPeriod:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "previewCommercialPeriod",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/commercial-preview",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.previewMonthlyPayroll:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "previewMonthlyPayroll",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/payroll-preview",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.previewWeeklyRest:GET",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "previewWeeklyRest",
+      "verb": "GET",
+      "path": "/api/panel/remunerations/weekly-rest-preview",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.updateCommissionPackageQualityBonus:PATCH",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "updateCommissionPackageQualityBonus",
+      "verb": "PATCH",
+      "path": "/api/panel/remunerations/commission-packages/:id/employees/:employeeProfileId/quality-bonus",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.updateLegalDeductionRule:PATCH",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "updateLegalDeductionRule",
+      "verb": "PATCH",
+      "path": "/api/panel/remunerations/legal-deduction-rules/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.updatePayrollComponent:PATCH",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "updatePayrollComponent",
+      "verb": "PATCH",
+      "path": "/api/panel/remunerations/payroll-components/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.updatePointTier:PATCH",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "updatePointTier",
+      "verb": "PATCH",
+      "path": "/api/panel/remunerations/point-tiers/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/remunerations/remunerations.controller.ts#RemunerationsController.upsertEmployeeProfile:PUT",
+      "file": "src/remunerations/remunerations.controller.ts",
+      "controller": "RemunerationsController",
+      "method": "upsertEmployeeProfile",
+      "verb": "PUT",
+      "path": "/api/panel/remunerations/employees/:userId",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.bulkImportSales:POST",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "bulkImportSales",
+      "verb": "POST",
+      "path": "/api/panel/sales/bulk",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.closeLead:PATCH",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "closeLead",
+      "verb": "PATCH",
+      "path": "/api/panel/sales/leads/:sessionId/close",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.createCatalog:POST",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "createCatalog",
+      "verb": "POST",
+      "path": "/api/panel/sales/catalog",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.createPriceLevel:POST",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "createPriceLevel",
+      "verb": "POST",
+      "path": "/api/panel/sales/price-matrix",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.createSale:POST",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "createSale",
+      "verb": "POST",
+      "path": "/api/panel/sales",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.deleteCatalog:DELETE",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "deleteCatalog",
+      "verb": "DELETE",
+      "path": "/api/panel/sales/catalog/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.deletePriceLevel:DELETE",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "deletePriceLevel",
+      "verb": "DELETE",
+      "path": "/api/panel/sales/price-matrix/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.deleteSale:DELETE",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "deleteSale",
+      "verb": "DELETE",
+      "path": "/api/panel/sales/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.getMonthlyPoints:GET",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "getMonthlyPoints",
+      "verb": "GET",
+      "path": "/api/panel/sales/monthly-points/:year/:month",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.listCatalog:GET",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "listCatalog",
+      "verb": "GET",
+      "path": "/api/panel/sales/catalog",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.listMonthlyPoints:GET",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "listMonthlyPoints",
+      "verb": "GET",
+      "path": "/api/panel/sales/monthly-points",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.listPriceMatrix:GET",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "listPriceMatrix",
+      "verb": "GET",
+      "path": "/api/panel/sales/price-matrix",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.listSales:GET",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "listSales",
+      "verb": "GET",
+      "path": "/api/panel/sales",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.searchWonLeads:GET",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "searchWonLeads",
+      "verb": "GET",
+      "path": "/api/panel/sales/leads-search",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.updateCatalog:PATCH",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "updateCatalog",
+      "verb": "PATCH",
+      "path": "/api/panel/sales/catalog/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.updatePriceLevel:PATCH",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "updatePriceLevel",
+      "verb": "PATCH",
+      "path": "/api/panel/sales/price-matrix/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/sales-record/sales-record.controller.ts#SalesRecordController.updateSale:PATCH",
+      "file": "src/sales-record/sales-record.controller.ts",
+      "controller": "SalesRecordController",
+      "method": "updateSale",
+      "verb": "PATCH",
+      "path": "/api/panel/sales/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/settings/settings.controller.ts#SettingsController.getThreadAssignmentSettings:GET",
+      "file": "src/settings/settings.controller.ts",
+      "controller": "SettingsController",
+      "method": "getThreadAssignmentSettings",
+      "verb": "GET",
+      "path": "/api/panel/settings/thread-assignment",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/settings/settings.controller.ts#SettingsController.listSignalScoringRules:GET",
+      "file": "src/settings/settings.controller.ts",
+      "controller": "SettingsController",
+      "method": "listSignalScoringRules",
+      "verb": "GET",
+      "path": "/api/panel/settings/signal-scoring-rules",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/settings/settings.controller.ts#SettingsController.listTransitionRules:GET",
+      "file": "src/settings/settings.controller.ts",
+      "controller": "SettingsController",
+      "method": "listTransitionRules",
+      "verb": "GET",
+      "path": "/api/panel/settings/transition-rules",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/settings/settings.controller.ts#SettingsController.updateSignalDelta:PATCH",
+      "file": "src/settings/settings.controller.ts",
+      "controller": "SettingsController",
+      "method": "updateSignalDelta",
+      "verb": "PATCH",
+      "path": "/api/panel/settings/signal-scoring-rules/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/settings/settings.controller.ts#SettingsController.updateThreadAssignmentSettings:PATCH",
+      "file": "src/settings/settings.controller.ts",
+      "controller": "SettingsController",
+      "method": "updateThreadAssignmentSettings",
+      "verb": "PATCH",
+      "path": "/api/panel/settings/thread-assignment",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/settings/settings.controller.ts#SettingsController.updateTransitionThreshold:PATCH",
+      "file": "src/settings/settings.controller.ts",
+      "controller": "SettingsController",
+      "method": "updateTransitionThreshold",
+      "verb": "PATCH",
+      "path": "/api/panel/settings/transition-rules/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/shortcut/shortcut.controller.ts#ShortcutController.create:POST",
+      "file": "src/shortcut/shortcut.controller.ts",
+      "controller": "ShortcutController",
+      "method": "create",
+      "verb": "POST",
+      "path": "/api/panel/shortcuts",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/shortcut/shortcut.controller.ts#ShortcutController.findAll:GET",
+      "file": "src/shortcut/shortcut.controller.ts",
+      "controller": "ShortcutController",
+      "method": "findAll",
+      "verb": "GET",
+      "path": "/api/panel/shortcuts",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/shortcut/shortcut.controller.ts#ShortcutController.findOne:GET",
+      "file": "src/shortcut/shortcut.controller.ts",
+      "controller": "ShortcutController",
+      "method": "findOne",
+      "verb": "GET",
+      "path": "/api/panel/shortcuts/:uuid",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/shortcut/shortcut.controller.ts#ShortcutController.remove:DELETE",
+      "file": "src/shortcut/shortcut.controller.ts",
+      "controller": "ShortcutController",
+      "method": "remove",
+      "verb": "DELETE",
+      "path": "/api/panel/shortcuts/:uuid",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/shortcut/shortcut.controller.ts#ShortcutController.update:PUT",
+      "file": "src/shortcut/shortcut.controller.ts",
+      "controller": "ShortcutController",
+      "method": "update",
+      "verb": "PUT",
+      "path": "/api/panel/shortcuts/:uuid",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/simplifica/simplifica-panel.controller.ts#SimplificaPanelController.getSimplificaControl:GET",
+      "file": "src/simplifica/simplifica-panel.controller.ts",
+      "controller": "SimplificaPanelController",
+      "method": "getSimplificaControl",
+      "verb": "GET",
+      "path": "/api/panel/simplifica-control",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/simplifica/precheck-webhook.controller.ts#PrecheckWebhookController.jobCompleted:POST",
+      "file": "src/simplifica/precheck-webhook.controller.ts",
+      "controller": "PrecheckWebhookController",
+      "method": "jobCompleted",
+      "verb": "POST",
+      "path": "/simplifica/precheck/job-completed",
+      "guards": [
+        "PrecheckWebhookHmacGuard"
+      ],
+      "consumer": "precheck-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.bootstrapThread:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "bootstrapThread",
+      "verb": "POST",
+      "path": "/simplifica/v1/bootstrap",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.claimOutbox:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "claimOutbox",
+      "verb": "POST",
+      "path": "/simplifica/v1/outbox/claim",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.commitDecision:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "commitDecision",
+      "verb": "POST",
+      "path": "/simplifica/v1/decisions/commit",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.completeOutbox:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "completeOutbox",
+      "verb": "POST",
+      "path": "/simplifica/v1/outbox/complete",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.createHandoff:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "createHandoff",
+      "verb": "POST",
+      "path": "/simplifica/v1/handoffs",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.createOfferEvent:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "createOfferEvent",
+      "verb": "POST",
+      "path": "/simplifica/v1/offer-events",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.getOfferContext:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "getOfferContext",
+      "verb": "POST",
+      "path": "/simplifica/v1/offer-events/context",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.getOfferEvent:GET",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "getOfferEvent",
+      "verb": "GET",
+      "path": "/simplifica/v1/offer-events/:id",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.getRuntimeConfig:GET",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "getRuntimeConfig",
+      "verb": "GET",
+      "path": "/simplifica/v1/config/runtime",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.migrateCheckpoint:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "migrateCheckpoint",
+      "verb": "POST",
+      "path": "/simplifica/v1/checkpoints/:sessionId/migrate",
+      "guards": [
+        "SimplificaAdminGuard",
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.patchLeadAnalysis:PATCH",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "patchLeadAnalysis",
+      "verb": "PATCH",
+      "path": "/simplifica/v1/lead-analysis/:sessionId",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.publishArtifact:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "publishArtifact",
+      "verb": "POST",
+      "path": "/simplifica/v1/config/:artifactType/publish",
+      "guards": [
+        "SimplificaAdminGuard",
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.rollbackArtifact:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "rollbackArtifact",
+      "verb": "POST",
+      "path": "/simplifica/v1/config/:artifactType/rollback",
+      "guards": [
+        "SimplificaAdminGuard",
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.sendThreadMessage:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "sendThreadMessage",
+      "verb": "POST",
+      "path": "/simplifica/v1/send-thread-message",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.updateOfferEvent:PATCH",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "updateOfferEvent",
+      "verb": "PATCH",
+      "path": "/simplifica/v1/offer-events/:id",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.upsertLeadAnalysis:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "upsertLeadAnalysis",
+      "verb": "POST",
+      "path": "/simplifica/v1/lead-analysis",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica-v1.controller.ts#SimplificaV1Controller.upsertSlot:POST",
+      "file": "src/simplifica/simplifica-v1.controller.ts",
+      "controller": "SimplificaV1Controller",
+      "method": "upsertSlot",
+      "verb": "POST",
+      "path": "/simplifica/v1/slots",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica.controller.ts#SimplificaController.createCommercialCheck:POST",
+      "file": "src/simplifica/simplifica.controller.ts",
+      "controller": "SimplificaController",
+      "method": "createCommercialCheck",
+      "verb": "POST",
+      "path": "/simplifica/commercial-checks",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/simplifica/simplifica.controller.ts#SimplificaController.getLatestCommercialChecks:GET",
+      "file": "src/simplifica/simplifica.controller.ts",
+      "controller": "SimplificaController",
+      "method": "getLatestCommercialChecks",
+      "verb": "GET",
+      "path": "/simplifica/commercial-checks/:sessionId",
+      "guards": [
+        "SimplificaAuthGuard"
+      ],
+      "consumer": "simplifica-service",
+      "policy": "frozen-coordinated",
+      "owner": "backend-simplifica"
+    },
+    {
+      "id": "src/social-postings/social-postings-n8n.controller.ts#SocialPostingsN8nController.getPendientesHoy:GET",
+      "file": "src/social-postings/social-postings-n8n.controller.ts",
+      "controller": "SocialPostingsN8nController",
+      "method": "getPendientesHoy",
+      "verb": "GET",
+      "path": "/social-postings/n8n/pendientes-hoy",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/social-postings/social-postings-n8n.controller.ts#SocialPostingsN8nController.registrarResultado:PATCH",
+      "file": "src/social-postings/social-postings-n8n.controller.ts",
+      "controller": "SocialPostingsN8nController",
+      "method": "registrarResultado",
+      "verb": "PATCH",
+      "path": "/social-postings/n8n/:id/resultado",
+      "guards": [
+        "N8nAuthGuard"
+      ],
+      "consumer": "n8n",
+      "policy": "frozen-coordinated",
+      "owner": "backend-automation"
+    },
+    {
+      "id": "src/social-postings/social-postings.controller.ts#SocialPostingsController.create:POST",
+      "file": "src/social-postings/social-postings.controller.ts",
+      "controller": "SocialPostingsController",
+      "method": "create",
+      "verb": "POST",
+      "path": "/social-postings",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/social-postings/social-postings.controller.ts#SocialPostingsController.getCalendario:GET",
+      "file": "src/social-postings/social-postings.controller.ts",
+      "controller": "SocialPostingsController",
+      "method": "getCalendario",
+      "verb": "GET",
+      "path": "/social-postings/calendario",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/social-postings/social-postings.controller.ts#SocialPostingsController.remove:DELETE",
+      "file": "src/social-postings/social-postings.controller.ts",
+      "controller": "SocialPostingsController",
+      "method": "remove",
+      "verb": "DELETE",
+      "path": "/social-postings/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/social-postings/social-postings.controller.ts#SocialPostingsController.update:PATCH",
+      "file": "src/social-postings/social-postings.controller.ts",
+      "controller": "SocialPostingsController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/social-postings/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-control/stage-control.controller.ts#StageControlController.action:POST",
+      "file": "src/stage-control/stage-control.controller.ts",
+      "controller": "StageControlController",
+      "method": "action",
+      "verb": "POST",
+      "path": "/api/panel/thread-stages/:sessionId/actions",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-control/stage-control.controller.ts#StageControlController.advance:POST",
+      "file": "src/stage-control/stage-control.controller.ts",
+      "controller": "StageControlController",
+      "method": "advance",
+      "verb": "POST",
+      "path": "/api/panel/thread-stages/:sessionId/advance",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-control/stage-control.controller.ts#StageControlController.getOptions:GET",
+      "file": "src/stage-control/stage-control.controller.ts",
+      "controller": "StageControlController",
+      "method": "getOptions",
+      "verb": "GET",
+      "path": "/api/panel/thread-stages/options/:stage",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-control/stage-control.controller.ts#StageControlController.getThread:GET",
+      "file": "src/stage-control/stage-control.controller.ts",
+      "controller": "StageControlController",
+      "method": "getThread",
+      "verb": "GET",
+      "path": "/api/panel/thread-stages/:sessionId",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-control/stage-control.controller.ts#StageControlController.saveNote:POST",
+      "file": "src/stage-control/stage-control.controller.ts",
+      "controller": "StageControlController",
+      "method": "saveNote",
+      "verb": "POST",
+      "path": "/api/panel/thread-stages/:sessionId/note",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-control/stage-control.controller.ts#StageControlController.unarchive:PATCH",
+      "file": "src/stage-control/stage-control.controller.ts",
+      "controller": "StageControlController",
+      "method": "unarchive",
+      "verb": "PATCH",
+      "path": "/api/panel/thread-stages/:sessionId/unarchive",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-templates/stage-templates.controller.ts#StageTemplatesController.create:POST",
+      "file": "src/stage-templates/stage-templates.controller.ts",
+      "controller": "StageTemplatesController",
+      "method": "create",
+      "verb": "POST",
+      "path": "/api/panel/stages",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-templates/stage-templates.controller.ts#StageTemplatesController.findAll:GET",
+      "file": "src/stage-templates/stage-templates.controller.ts",
+      "controller": "StageTemplatesController",
+      "method": "findAll",
+      "verb": "GET",
+      "path": "/api/panel/stages",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-templates/stage-templates.controller.ts#StageTemplatesController.findOne:GET",
+      "file": "src/stage-templates/stage-templates.controller.ts",
+      "controller": "StageTemplatesController",
+      "method": "findOne",
+      "verb": "GET",
+      "path": "/api/panel/stages/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-templates/stage-templates.controller.ts#StageTemplatesController.remove:DELETE",
+      "file": "src/stage-templates/stage-templates.controller.ts",
+      "controller": "StageTemplatesController",
+      "method": "remove",
+      "verb": "DELETE",
+      "path": "/api/panel/stages/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/stage-templates/stage-templates.controller.ts#StageTemplatesController.update:PATCH",
+      "file": "src/stage-templates/stage-templates.controller.ts",
+      "controller": "StageTemplatesController",
+      "method": "update",
+      "verb": "PATCH",
+      "path": "/api/panel/stages/:id",
+      "guards": [
+        "PanelJwtAuthGuard",
+        "RequirePermissionGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.changePassword:POST",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "changePassword",
+      "verb": "POST",
+      "path": "/api/panel/profile/change-password",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.confirm2faReconfigure:POST",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "confirm2faReconfigure",
+      "verb": "POST",
+      "path": "/api/panel/profile/2fa/reconfigure/confirm",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.getPhoto:GET",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "getPhoto",
+      "verb": "GET",
+      "path": "/api/panel/profile/photo",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.init2faReconfigure:POST",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "init2faReconfigure",
+      "verb": "POST",
+      "path": "/api/panel/profile/2fa/reconfigure/init",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.removePhoto:DELETE",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "removePhoto",
+      "verb": "DELETE",
+      "path": "/api/panel/profile/photo",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.updateMe:PATCH",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "updateMe",
+      "verb": "PATCH",
+      "path": "/api/panel/profile/me",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/user-profile/user-profile.controller.ts#UserProfileController.uploadPhoto:POST",
+      "file": "src/user-profile/user-profile.controller.ts",
+      "controller": "UserProfileController",
+      "method": "uploadPhoto",
+      "verb": "POST",
+      "path": "/api/panel/profile/photo",
+      "guards": [
+        "PanelJwtAuthGuard"
+      ],
+      "consumer": "panel-tenant",
+      "policy": "coordinated-rollout",
+      "owner": "backend-panel"
+    },
+    {
+      "id": "src/webhooks/meta/meta.controller.ts#MetaController.receive:POST",
+      "file": "src/webhooks/meta/meta.controller.ts",
+      "controller": "MetaController",
+      "method": "receive",
+      "verb": "POST",
+      "path": "/webhooks/meta",
+      "guards": [
+        "MetaWebhookHmacGuard"
+      ],
+      "consumer": "meta",
+      "policy": "frozen-coordinated",
+      "owner": "backend-integrations"
+    },
+    {
+      "id": "src/webhooks/meta/meta.controller.ts#MetaController.verify:GET",
+      "file": "src/webhooks/meta/meta.controller.ts",
+      "controller": "MetaController",
+      "method": "verify",
+      "verb": "GET",
+      "path": "/webhooks/meta",
+      "guards": [],
+      "consumer": "meta",
+      "policy": "public-exception",
+      "owner": "backend-integrations",
+      "publicException": "Meta webhook verification handshake."
+    }
+  ]
+}
