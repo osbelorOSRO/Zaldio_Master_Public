@@ -55,7 +55,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "date-fns": "^4.1.0",
-    "express-rate-limit": "^8.6.0",
+    "express-rate-limit": "^8.6.1",
     "ioredis": "^5.9.3",
     "joi": "^18.2.1",
     "jsonwebtoken": "^9.0.2",
